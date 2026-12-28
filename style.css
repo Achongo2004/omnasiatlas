@@ -1,3 +1,7 @@
+:root {
+    color-scheme: only light;
+}
+
 body {
     background-color: #B5BA72;
     color: black;
@@ -17,8 +21,26 @@ img {
     max-width: 100%;
     height: auto;
 }
+
 header, footer {
     text-align: center;
+}
+
+a {
+    color: black;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 10px;
+}
+
+nav a {
+    display: block;
+    background-color: #D5D8A8;
+    padding: 12px;
+    border-bottom: 1px solid #B5BA72;
 }
 
 .card {
