@@ -57,6 +57,11 @@ a.sys:hover,a.sys:focus-visible{translate:0 -6px}
 .coach img{width:96px;animation:none}
 .coach img.jump{animation:jump .6s ease-out}
 .coach p{margin:0}
+h1{font-size:clamp(2.4rem,9vw,4.5rem)}
+.hero{padding-top:12px;padding-bottom:8px}
+.pair .bunny img{width:auto;height:min(34vh,52vw,330px)}
+.bunny img.swap{animation:swap .45s ease-out,breathe 3s ease-in-out .45s infinite}
+@keyframes swap{0%{transform:scale(.9,1.08) translateY(-14px)}60%{transform:scale(1.05,.95)}}
 </style>
 </head>
 <body>
@@ -66,10 +71,10 @@ a.sys:hover,a.sys:focus-visible{translate:0 -6px}
   <h1>OmnasiAtlas</h1>
   <div class="pair">
     <button class="bunny left" aria-label="Tap the white bunny for a study tip">
-      <img src="bunny.png" alt="White bunny mascot" onerror="this.outerHTML='<span>🐰</span>'">
+      <img src="w-wave.png" alt="White bunny mascot" onerror="this.outerHTML='<span>🐰</span>'">
     </button>
     <button class="bunny right-side" aria-label="Tap the black bunny for a study tip">
-      <img src="bunny-black.png" alt="Black bunny mascot" onerror="this.outerHTML='<span>🐇</span>'">
+      <img src="b-welcome.png" alt="Black bunny mascot" onerror="this.outerHTML='<span>🐇</span>'">
     </button>
   </div>
   <p class="bubble" id="tip" aria-live="polite">Hi, we’re your study bunnies. Tap one of us!</p>
@@ -106,7 +111,7 @@ a.sys:hover,a.sys:focus-visible{translate:0 -6px}
 <section id="test" class="page">
   <a class="btn" href="#home">Back home</a>
   <h2>Warm-up: the lungs</h2>
-  <div class="coach"><img id="coachImg" src="bunny.png" alt=""><p class="bubble" id="coachTip" aria-live="polite">Take your time. I’m right here.</p></div>
+  <div class="coach"><img id="coachImg" src="w-welcome.png" alt=""><p class="bubble" id="coachTip" aria-live="polite">Take your time. I’m right here.</p></div>
   <div id="quiz"></div>
 </section>
 
@@ -221,12 +226,47 @@ document.getElementById('quiz').addEventListener('click', () => {
   const text = document.getElementById('quiz').textContent;
   const img = document.getElementById('coachImg');
   const right = text.includes('Well done!'), miss = text.includes('Not yet.');
-  img.src = miss ? 'bunny-black.png' : 'bunny.png';
+  img.src = miss ? 'b-check.png' : right ? 'w-carrot.png' : 'w-welcome.png';
   document.getElementById('coachTip').textContent =
     right ? "Yes! You’ve got it!" : miss ? "Good try. Read why, then carry on." : "Take your time. I’m right here.";
   img.classList.remove('jump');
   void img.offsetWidth;
   if (right || miss) img.classList.add('jump');
+});
+// Activities: each pose is a picture. Swapping pictures makes a bunny "do" something.
+const acts = [
+  ['wave', 'is waving hello'],
+  ['check', 'is checking the patient chart'],
+  ['welcome', 'is showing you around'],
+  ['carrot', 'is on a healthy snack break']
+];
+acts.forEach(([n]) => ['w', 'b'].forEach(c => { new Image().src = `${c}-${n}.png`; }));
+function act(i, name) {
+  const img = pair[i].querySelector('img');
+  if (!img) return;
+  img.src = `${i ? 'b' : 'w'}-${name}.png`;
+  img.classList.remove('swap');
+  void img.offsetWidth;
+  img.classList.add('swap');
+}
+// While the student is deciding, the bunnies take turns
+let step = 0, lastChoice = 0;
+setInterval(() => {
+  if (document.getElementById('home').hidden || Date.now() - lastChoice < 6000) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const i = step % 2, [name, doing] = acts[(step + 1) % acts.length];
+  act(i, name);
+  speak(i, `${i ? 'She' : 'He'} ${doing}. Where shall we go?`);
+  step++;
+}, 3500);
+// Looking at a card makes a bunny act it out
+const cardActs = { '#atlas': 'welcome', '#clinical': 'check', '#test': 'wave', '#mine': 'carrot' };
+document.querySelectorAll('#home a.sys').forEach(card => {
+  const key = card.getAttribute('href');
+  ['pointerenter', 'focus'].forEach(ev => card.addEventListener(ev, () => {
+    lastChoice = Date.now();
+    act(guide[key][0], cardActs[key]);
+  }));
 });
 </script>
 </body>
