@@ -1,55 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OmnasiAtlas</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmnasiAtlas: learn nursing, one body system at a time</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#d5dda8;--deep:#9aab55;--paper:#f6f8e8;--ink:#000}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--olive);color:var(--ink);font:18px/1.6 Nunito,sans-serif}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.1}
+section,header,footer{max-width:960px;margin:auto;padding:32px 20px}
+.hero{text-align:center}
+h1{font-size:clamp(2.8rem,13vw,7rem)}
+h2{font-size:2rem;margin-bottom:14px}
+.bunny{background:none;border:0;cursor:pointer;animation:hop 2.4s ease-in-out infinite;margin:8px}
+.bunny img{width:min(280px,70vw);display:block}
+.bunny span{font-size:9rem;line-height:1.1;display:block}
+@keyframes hop{50%{transform:translateY(-16px)}}
+.bubble{background:var(--paper);border:2px solid var(--ink);border-radius:24px;padding:12px 18px;max-width:420px;margin:0 auto 18px}
+.btn{display:inline-block;font:700 1rem Nunito,sans-serif;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:40px;padding:12px 22px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.systems{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.sys{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink)}
+.sys.soon{background:transparent;border-style:dashed}
+#quiz .btn{display:block;width:100%;margin:10px 0;text-align:left}
+.right{background:var(--deep)!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.bunny{animation:none}html{scroll-behavior:auto}}
+.page[hidden]{display:none}
+</style>
 </head>
-
 <body>
-    <header>
-        <h1>OmnasiAtlas</h1>
-        <p>Your nursing learning atlas, one body system at a time.</p>
 
-        <nav>
-          <details>
-              <summary>☰ Menu</summary>
-              <a href="index.html">Home</a>
-              <a href="#body-systems">Body Systems</a>
-              <a href="#about">About</a>
-              <a href="#contact">Contact</a>
-          </details>
-       </nav>
-    </header>
+<main id="home" class="page">
+<header class="hero">
+  <h1>OmnasiAtlas</h1>
+  <button class="bunny" id="bunny" aria-label="Tap the bunny for a study tip">
+    <img src="bunny.png" alt="White bunny mascot" onerror="this.outerHTML='<span>🐰</span>'">
+  </button>
+  <p class="bubble" id="tip" aria-live="polite">Hi, I’m your study bunny. Tap me!</p>
+  <h2>Welcome to your learning world!</h2>
+  <p>Explore. Understand. Practise.</p>
+</header>
+<section>
+  <h2>Where would you like to go?</h2>
+  <div class="systems">
+    <a class="sys" href="#atlas"><h3>📖 Learning Atlas</h3><p>Explore body systems</p></a>
+    <a class="sys" href="#clinical"><h3>🩺 Clinical Corner</h3><p>Clinical knowledge</p></a>
+    <a class="sys" href="#test"><h3>🧠 Test Yourself</h3><p>Quick questions</p></a>
+    <a class="sys" href="#mine"><h3>🎓 My Learning</h3><p>Progress, coming later</p></a>
+  </div>
+</section>
+</main>
 
-    <main>
-        <section>
-            <h2>Welcome</h2>
-            <p>Take your time. Mistakes are welcome here, because they show us what to learn next.</p>
-        </section>
+<section id="atlas" class="page">
+  <a class="btn" href="#home">Back home</a>
+  <h2>Body systems</h2>
+  <div class="systems">
+    <a class="sys" href="#respiratory"><h3>🫁 Respiratory</h3><p>Start here</p></a>
+    <div class="sys soon"><h3>🫀 Cardiovascular</h3><p>Coming later</p></div>
+    <div class="sys soon"><h3>🧠 Nervous</h3><p>Coming later</p></div>
+  </div>
+</section>
 
-        <section id="body-systems">
-            <h2>Body Systems</h2>
-            <div class="card">
-                <h3>Respiratory System</h3>
-                <p>How we breathe, what can go wrong and how nurses help. Coming soon.</p>
-            </div>
-        </section>
+<section id="respiratory" class="page">
+  <a class="btn" href="#home">Back home</a>
+  <h2>Respiratory system</h2>
+  <p>Think of your airways as an upside-down tree. The trachea is the trunk, the bronchi are branches, and the alveoli are tiny leaves where gas exchange happens. Lessons are being built.</p>
+</section>
 
-        <section id="about">
-            <h2>About OmnasiAtlas</h2>
-            <p>"Omnasi" is the Luhya word for nurse, and an atlas is a vast store of knowledge. This site helps nursing students learn step by step.</p>
-        </section>
+<section id="test" class="page">
+  <a class="btn" href="#home">Back home</a>
+  <h2>Warm-up: the lungs</h2>
+  <div id="quiz"></div>
+</section>
 
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>Questions or ideas? Email: frida.jenifer123@gmail.com</p>
-        </section>
-    </main>
+<section id="clinical" class="page">
+  <a class="btn" href="#home">Back home</a>
+  <h2>Clinical Corner</h2>
+  <p>Being built.</p>
+</section>
 
-    <footer>
-        <p>&copy; 2026 OmnasiAtlas</p>
-    </footer>
+<section id="mine" class="page">
+  <a class="btn" href="#home">Back home</a>
+  <h2>My Learning</h2>
+  <p>Progress tracking is coming later.</p>
+</section>
+
+<footer>© 2026 OmnasiAtlas</footer>
+
+<script>
+// Show only the screen named after # in the address
+function route() {
+  const id = location.hash.slice(1);
+  const pages = [...document.querySelectorAll('.page')];
+  const current = pages.find(p => p.id === id) || pages[0];
+  pages.forEach(p => p.hidden = p !== current);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+const tips = [
+  "Take one slow breath. Your diaphragm just contracted and moved down.",
+  "Explain a topic aloud as if teaching a friend.",
+  "Got it wrong? Good. Now you know what to revise.",
+  "Ask “why” after every sign and symptom."
+];
+let t = 0;
+document.getElementById('bunny').onclick = () => {
+  document.getElementById('tip').textContent = tips[t++ % tips.length];
+};
+
+// Each question: text, options, index of the right answer, explanation
+const questions = [
+  ["Where does gas exchange happen?", ["Trachea","Alveoli","Bronchi"], 1, "Alveoli have very thin walls wrapped in capillaries."],
+  ["What is the main muscle of breathing?", ["Diaphragm","Biceps","Heart"], 0, "It contracts and flattens, so air flows in."],
+  ["How many lobes does the right lung have?", ["Two","Four","Three"], 2, "Right has three. Left has two, leaving room for the heart."]
+];
+const quiz = document.getElementById('quiz');
+let q = 0, score = 0;
+
+function show() {
+  if (q === questions.length) {
+    quiz.innerHTML = `<p>You scored ${score} of ${questions.length}. Every try teaches you something.</p><button class="btn">Try again</button>`;
+    quiz.querySelector('button').onclick = () => { q = score = 0; show(); };
+    return;
+  }
+  const [text, options, answer, why] = questions[q];
+  quiz.innerHTML = `<p><b>${text}</b></p>` +
+    options.map(o => `<button class="btn">${o}</button>`).join('') +
+    `<p aria-live="polite"></p>`;
+  const buttons = quiz.querySelectorAll('button');
+  buttons.forEach((b, i) => b.onclick = () => {
+    const ok = i === answer;
+    if (ok) score++;
+    buttons.forEach(x => x.disabled = true);
+    buttons[answer].classList.add('right');
+    buttons[answer].textContent += ' ✓';
+    quiz.lastElementChild.textContent = (ok ? "Well done! " : "Not yet. ") + why;
+    const next = document.createElement('button');
+    next.className = 'btn';
+    next.textContent = 'Continue';
+    next.onclick = () => { q++; show(); };
+    quiz.appendChild(next);
+  });
+}
+show();
+</script>
 </body>
 </html>
