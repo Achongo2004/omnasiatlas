@@ -43,6 +43,20 @@ h2{font-size:2rem;margin-bottom:14px}
 @keyframes breathe{50%{transform:scale(1.02,1.035)}}
 @keyframes jump{40%{transform:translateY(-30px)}70%{transform:scale(1.05,.93)}}
 @media (prefers-reduced-motion:reduce){.bunny,.bunny img,.bunny span{animation:none!important}}
+/* depth */
+body{background:radial-gradient(circle at 50% 180px,#f4f7df,var(--olive) 420px,var(--deep) 1400px) fixed}
+.hero{position:relative;isolation:isolate}
+.hero h1{position:relative;z-index:-1;color:#fff;text-shadow:0 2px 0 #9aab55,0 4px 0 #87984a,0 6px 0 #74843d,0 14px 22px #0005;margin-bottom:-.3em}
+.pair .bunny{position:relative;transition:translate .2s,scale .25s;z-index:0}
+.pair .bunny::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:18px;border-radius:50%;background:#0005;filter:blur(8px);z-index:-1}
+.bunny img{filter:drop-shadow(0 12px 10px #0004)}
+.pair .active{scale:1.12;z-index:2}
+.sys{box-shadow:0 8px 0 #000,0 18px 24px #0003;transition:translate .2s}
+a.sys:hover,a.sys:focus-visible{translate:0 -6px}
+.coach{display:flex;gap:12px;align-items:center;margin:14px 0}
+.coach img{width:96px;animation:none}
+.coach img.jump{animation:jump .6s ease-out}
+.coach p{margin:0}
 </style>
 </head>
 <body>
@@ -92,6 +106,7 @@ h2{font-size:2rem;margin-bottom:14px}
 <section id="test" class="page">
   <a class="btn" href="#home">Back home</a>
   <h2>Warm-up: the lungs</h2>
+  <div class="coach"><img id="coachImg" src="bunny.png" alt=""><p class="bubble" id="coachTip" aria-live="polite">Take your time. I’m right here.</p></div>
   <div id="quiz"></div>
 </section>
 
@@ -172,6 +187,47 @@ function show() {
   });
 }
 show();
+// Mascots as guides: each card has a bunny and a line
+const pair = document.querySelectorAll('.pair .bunny');
+const bubble = document.getElementById('tip');
+const guide = {
+  '#atlas': [0, "Come on, let’s explore the body together!"],
+  '#clinical': [1, "This is where theory meets the ward."],
+  '#test': [0, "Ready to try? Guessing is allowed."],
+  '#mine': [1, "Your progress will live here soon."]
+};
+function speak(i, words) {
+  pair.forEach((b, n) => b.classList.toggle('active', n === i));
+  bubble.textContent = words;
+}
+document.querySelectorAll('#home a.sys').forEach(card => {
+  const [i, words] = guide[card.getAttribute('href')];
+  card.onpointerenter = card.onfocus = () => speak(i, words);
+});
+// Greeting when the page opens
+setTimeout(() => speak(0, "Hello, future nurse! Welcome in."), 900);
+setTimeout(() => speak(1, "Pick a card below and we’ll guide you."), 3800);
+
+// Depth: the two bunnies shift by different amounts as you move
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    pair.forEach((b, n) => b.style.translate = `${x * (n ? 34 : 18)}px ${y * (n ? 16 : 8)}px`);
+  });
+}
+
+// React to quiz answers (the right answer gets the white bunny, a miss gets the black one)
+document.getElementById('quiz').addEventListener('click', () => {
+  const text = document.getElementById('quiz').textContent;
+  const img = document.getElementById('coachImg');
+  const right = text.includes('Well done!'), miss = text.includes('Not yet.');
+  img.src = miss ? 'bunny-black.png' : 'bunny.png';
+  document.getElementById('coachTip').textContent =
+    right ? "Yes! You’ve got it!" : miss ? "Good try. Read why, then carry on." : "Take your time. I’m right here.";
+  img.classList.remove('jump');
+  void img.offsetWidth;
+  if (right || miss) img.classList.add('jump');
+});
 </script>
 </body>
 </html>
