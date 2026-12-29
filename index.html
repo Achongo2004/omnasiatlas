@@ -30,6 +30,19 @@ h2{font-size:2rem;margin-bottom:14px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.bunny{animation:none}html{scroll-behavior:auto}}
 .page[hidden]{display:none}
+.pair{display:flex;justify-content:center;gap:4px}
+.pair .bunny{animation:enter-left .9s ease-out both;margin:8px 0;padding:0}
+.pair .right-side{animation-name:enter-right}
+.pair .bunny img{width:min(230px,43vw)}
+.bunny img,.bunny span{transform-origin:50% 100%;animation:wave .7s ease-in-out 1s 3,breathe 3s ease-in-out 3.1s infinite}
+.right-side img,.right-side span{animation-delay:1.35s,3.45s}
+.bunny.jump img,.bunny.jump span{animation:jump .6s ease-out}
+@keyframes enter-left{from{opacity:0;transform:translateX(-60px)}}
+@keyframes enter-right{from{opacity:0;transform:translateX(60px)}}
+@keyframes wave{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes breathe{50%{transform:scale(1.02,1.035)}}
+@keyframes jump{40%{transform:translateY(-30px)}70%{transform:scale(1.05,.93)}}
+@media (prefers-reduced-motion:reduce){.bunny,.bunny img,.bunny span{animation:none!important}}
 </style>
 </head>
 <body>
@@ -37,10 +50,15 @@ h2{font-size:2rem;margin-bottom:14px}
 <main id="home" class="page">
 <header class="hero">
   <h1>OmnasiAtlas</h1>
-  <button class="bunny" id="bunny" aria-label="Tap the bunny for a study tip">
-    <img src="bunny.png" alt="White bunny mascot" onerror="this.outerHTML='<span>🐰</span>'">
-  </button>
-  <p class="bubble" id="tip" aria-live="polite">Hi, I’m your study bunny. Tap me!</p>
+  <div class="pair">
+    <button class="bunny left" aria-label="Tap the white bunny for a study tip">
+      <img src="bunny.png" alt="White bunny mascot" onerror="this.outerHTML='<span>🐰</span>'">
+    </button>
+    <button class="bunny right-side" aria-label="Tap the black bunny for a study tip">
+      <img src="bunny-black.png" alt="Black bunny mascot" onerror="this.outerHTML='<span>🐇</span>'">
+    </button>
+  </div>
+  <p class="bubble" id="tip" aria-live="polite">Hi, we’re your study bunnies. Tap one of us!</p>
   <h2>Welcome to your learning world!</h2>
   <p>Explore. Understand. Practise.</p>
 </header>
@@ -110,9 +128,14 @@ const tips = [
   "Ask “why” after every sign and symptom."
 ];
 let t = 0;
-document.getElementById('bunny').onclick = () => {
-  document.getElementById('tip').textContent = tips[t++ % tips.length];
-};
+document.querySelectorAll('.bunny').forEach(b => {
+  b.onclick = () => {
+    document.getElementById('tip').textContent = tips[t++ % tips.length];
+    b.classList.remove('jump');
+    void b.offsetWidth; // lets the jump replay on every tap
+    b.classList.add('jump');
+  };
+});
 
 // Each question: text, options, index of the right answer, explanation
 const questions = [
