@@ -78,10 +78,10 @@ h1{font-size:clamp(2.4rem,9vw,4.5rem)}
   <h1>OmnasiAtlas</h1>
   <div class="pair">
     <button class="bunny left" aria-label="Tap the white bunny for a study tip">
-      <img src="w-carrot.webp" alt="White bunny mascot" onerror="this.outerHTML='<span>🐰</span>'">
+      <img src="bunny.webp" alt="White bunny mascot" onerror="this.outerHTML='<span>🐰</span>'">
     </button>
     <button class="bunny right-side" aria-label="Tap the black bunny for a study tip">
-      <img src="b-check.webp" alt="Black bunny mascot" onerror="this.outerHTML='<span>🐇</span>'">
+      <img src="bunny-black.webp" alt="Black bunny mascot" onerror="this.outerHTML='<span>🐇</span>'">
     </button>
   </div>
   <p class="bubble" id="tip" aria-live="polite">Hi there, welcome future nurse!</p>
@@ -237,35 +237,6 @@ document.getElementById('quiz').addEventListener('click', () => {
   img.classList.remove('jump');
   void img.offsetWidth;
   if (right || miss) img.classList.add('jump');
-});
-// Activities: swapping pose pictures makes each bunny "do" something
-const acts = ['carrot', 'check', 'welcome', 'wave'];
-acts.forEach(n => ['w', 'b'].forEach(c => { new Image().src = `${c}-${n}.webp`; }));
-function act(i, name) {
-  const img = pair[i].querySelector('img');
-  if (!img) return;
-  img.src = `${i ? 'b' : 'w'}-${name}.webp`;
-  img.classList.remove('swap');
-  void img.offsetWidth;
-  img.classList.add('swap');
-}
-// The bunnies take turns while the student is deciding
-let step = 0, lastChoice = 0;
-setInterval(() => {
-  if (document.getElementById('home').hidden || Date.now() - lastChoice < 6000) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const i = step % 2;
-  act(i, acts[(Math.floor(step / 2) + i + 2) % acts.length]);
-  step++;
-}, 3500);
-// Pointing at or tapping a card makes a bunny act it out
-const cardActs = { '#atlas': 'welcome', '#clinical': 'check', '#test': 'wave', '#mine': 'carrot' };
-document.querySelectorAll('#home a.sys').forEach(card => {
-  const key = card.getAttribute('href');
-  ['pointerenter', 'focus'].forEach(ev => card.addEventListener(ev, () => {
-    lastChoice = Date.now();
-    act(guide[key][0], cardActs[key]);
-  }));
 });
 </script>
 </body>
