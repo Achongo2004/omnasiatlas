@@ -86,6 +86,7 @@
   document.addEventListener('selectionchange', function () {
     var s = getSelection();
     if (s.isCollapsed) { if (chosen && !chosen.id) hide(); return; }
+    if (!document.body.contains(s.anchorNode)) return;
     var r = s.getRangeAt(0), start = offset(r.startContainer, r.startOffset), end = offset(r.endContainer, r.endOffset);
     if (end <= start) return;
     chosen = { start: start, end: end, text: fullText().slice(start, end) };
