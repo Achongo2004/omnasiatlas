@@ -120,9 +120,6 @@ h1{font-size:clamp(2.4rem,9vw,4.5rem)}
   <a class="btn" href="#home">Back home</a>
   <h2>Test Yourself</h2>
   <div class="systems"><a class="sys" href="quiz-respiratory.html"><h3>🫁 Respiratory quiz</h3><p>20 questions with explanations</p></a></div>
-  <h2 style="margin-top:28px">Warm-up: the lungs</h2>
-  <div class="coach"><img id="coachImg" src="bunny.webp" alt=""><p class="bubble" id="coachTip" aria-live="polite">Take your time. I’m right here.</p></div>
-  <div id="quiz"></div>
 </section>
 
 <section id="clinical" class="page">
@@ -166,41 +163,6 @@ document.querySelectorAll('.bunny').forEach(b => {
   };
 });
 
-// Each question: text, options, index of the right answer, explanation
-const questions = [
-  ["Where does gas exchange happen?", ["Trachea","Alveoli","Bronchi"], 1, "Alveoli have very thin walls wrapped in capillaries."],
-  ["What is the main muscle of breathing?", ["Diaphragm","Biceps","Heart"], 0, "It contracts and flattens, so air flows in."],
-  ["How many lobes does the right lung have?", ["Two","Four","Three"], 2, "Right has three. Left has two, leaving room for the heart."]
-];
-const quiz = document.getElementById('quiz');
-let q = 0, score = 0;
-
-function show() {
-  if (q === questions.length) {
-    quiz.innerHTML = `<p>You scored ${score} of ${questions.length}. Every try teaches you something.</p><button class="btn">Try again</button>`;
-    quiz.querySelector('button').onclick = () => { q = score = 0; show(); };
-    return;
-  }
-  const [text, options, answer, why] = questions[q];
-  quiz.innerHTML = `<p><b>${text}</b></p>` +
-    options.map(o => `<button class="btn">${o}</button>`).join('') +
-    `<p aria-live="polite"></p>`;
-  const buttons = quiz.querySelectorAll('button');
-  buttons.forEach((b, i) => b.onclick = () => {
-    const ok = i === answer;
-    if (ok) score++;
-    buttons.forEach(x => x.disabled = true);
-    buttons[answer].classList.add('right');
-    buttons[answer].textContent += ' ✓';
-    quiz.lastElementChild.textContent = (ok ? "Well done! " : "Not yet. ") + why;
-    const next = document.createElement('button');
-    next.className = 'btn';
-    next.textContent = 'Continue';
-    next.onclick = () => { q++; show(); };
-    quiz.appendChild(next);
-  });
-}
-show();
 // Mascots as guides: each card has a bunny and a line
 const pair = document.querySelectorAll('.pair .bunny');
 const bubble = document.getElementById('tip');
@@ -229,18 +191,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
 }
 
-// React to quiz answers (the right answer gets the white bunny, a miss gets the black one)
-document.getElementById('quiz').addEventListener('click', () => {
-  const text = document.getElementById('quiz').textContent;
-  const img = document.getElementById('coachImg');
-  const right = text.includes('Well done!'), miss = text.includes('Not yet.');
-  img.src = miss ? 'bunny-black.webp' : 'bunny.webp';
-  document.getElementById('coachTip').textContent =
-    right ? "Yes! You’ve got it!" : miss ? "Good try. Read why, then carry on." : "Take your time. I’m right here.";
-  img.classList.remove('jump');
-  void img.offsetWidth;
-  if (right || miss) img.classList.add('jump');
-});
 </script>
 </body>
 </html>
