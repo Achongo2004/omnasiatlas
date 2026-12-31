@@ -9,7 +9,6 @@
 <style>
 :root{color-scheme:only light;--olive:#d5dda8;--deep:#9aab55;--paper:#f6f8e8;--ink:#000}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
 body{background:var(--olive);color:var(--ink);font:18px/1.6 Nunito,sans-serif}
 h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.1}
 section,header,footer{max-width:960px;margin:auto;padding:32px 20px}
@@ -29,7 +28,7 @@ h2{font-size:2rem;margin-bottom:14px}
 #quiz .btn{display:block;width:100%;margin:10px 0;text-align:left}
 .right{background:var(--deep)!important}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.bunny{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.bunny{animation:none}}
 .page[hidden]{display:none}
 .pair{display:flex;justify-content:center;gap:4px}
 .pair .bunny{animation:enter-left .9s ease-out both;margin:8px 0;padding:0}
@@ -53,7 +52,8 @@ body{background:radial-gradient(circle at 50% 180px,#f4f7df,var(--olive) 420px,v
 .bunny img{filter:drop-shadow(0 12px 10px #0004)}
 .pair .active{scale:1.12;z-index:2}
 .sys{box-shadow:0 8px 0 #000,0 18px 24px #0003;transition:translate .2s}
-a.sys:hover,a.sys:focus-visible{translate:0 -6px}
+@media (hover:hover){a.sys:hover,a.sys:focus-visible{translate:0 -6px}}
+.btn,a.sys{touch-action:manipulation}
 .coach{display:flex;gap:12px;align-items:center;margin:14px 0}
 .coach img{width:96px;animation:none}
 .coach img.jump{animation:jump .6s ease-out}
@@ -110,7 +110,7 @@ h1{font-size:clamp(2.4rem,9vw,4.5rem)}
 </section>
 
 <section id="respiratory" class="page">
-  <a class="btn" href="#home">Back home</a>
+  <a class="btn" href="#atlas">← Body systems</a>
   <h2>Respiratory system</h2>
   <p>Think of your airways as an upside-down tree. The trachea is the trunk, the bronchi are branches, and the alveoli are tiny leaves where gas exchange happens.</p>
   <div class="systems"><a class="sys" href="respiratory.html"><h3>📘 Respiratory notes</h3><p>The normal system</p></a><a class="sys" href="upper.html"><h3>👃 Upper respiratory conditions</h3><p>Start with epistaxis</p></a><a class="sys" href="lower.html"><h3>🫁 Lower respiratory conditions</h3><p>Start with acute bronchitis</p></a></div>
@@ -145,7 +145,16 @@ function route() {
   pages.forEach(p => p.hidden = p !== current);
   window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', route);
+// Switch screens on the tap itself, so one press is always enough
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  e.preventDefault();
+  const next = link.getAttribute('href');
+  if (location.hash !== next) history.pushState(null, '', next);
+  route();
+});
+['hashchange', 'popstate', 'pageshow'].forEach(ev => window.addEventListener(ev, route));
 route();
 
 const tips = [
@@ -177,14 +186,14 @@ function speak(i, words) {
 }
 document.querySelectorAll('#home a.sys').forEach(card => {
   const [i, words] = guide[card.getAttribute('href')];
-  card.onpointerenter = card.onfocus = () => speak(i, words);
+  card.onpointerenter = e => { if (e.pointerType === 'mouse') speak(i, words); };
 });
 // Greeting when the page opens
 setTimeout(() => speak(0, "Hello, future nurse! Welcome in."), 900);
 setTimeout(() => speak(1, "Pick a card below and we’ll guide you."), 3800);
 
 // Depth: the two bunnies shift by different amounts as you move
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   addEventListener('pointermove', e => {
     const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
     pair.forEach((b, n) => b.style.translate = `${x * (n ? 34 : 18)}px ${y * (n ? 16 : 8)}px`);
