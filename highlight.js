@@ -110,3 +110,15 @@
     paint(h);
   });
 })();
+
+// Jump to one passage: page.html#find=some words  (used by the quiz "Read the notes" links)
+window.addEventListener('load', () => {
+  const m = location.hash.match(/^#find=(.+)$/);
+  if (!m) return;
+  const want = decodeURIComponent(m[1]).toLowerCase();
+  const hit = [...document.querySelectorAll('li,p,tr,.card')].find(e => e.textContent.toLowerCase().includes(want));
+  if (!hit) return;
+  hit.style.outline = '4px solid #3f5a1d';
+  hit.style.background = '#fff3a8';
+  setTimeout(() => hit.scrollIntoView({ block: 'center' }), 100);
+});
