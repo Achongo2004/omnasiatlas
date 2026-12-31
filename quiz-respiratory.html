@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Respiratory quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 60. Take your time.</p></div>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script>
 // question, four options (the FIRST is the right one; they are shuffled on screen), why, page to revise, words to jump to
@@ -36,13 +36,59 @@ const Q=[
 ["Why is oxygen given carefully, to a target, in some people with COPD?",["Too much can raise carbon dioxide","Oxygen causes infection","It lowers blood pressure sharply","It dries up all sputum"],"Those who retain CO2 are often kept at 88 to 92%.","copd","CO2 retention"],
 ["Which signs suggest tension pneumothorax?",["Severe distress, low BP and distended neck veins","Barking cough and fever","Runny nose and itching","Daytime sleepiness and snoring"],"It is an emergency diagnosed clinically: act before the X-ray.","pneumothorax","Tension:"],
 ["A woman becomes suddenly breathless after surgery and has a swollen calf. What is most likely?",["Pulmonary embolism","Bronchiectasis","Sinusitis","Lung abscess"],"A leg clot has probably travelled to the lung. Do not massage the calf.","embolism","Painful swollen calf"],
-["Type 2 respiratory failure means:",["Low oxygen with high carbon dioxide","High oxygen with low carbon dioxide","Normal gases with fever","Low carbon dioxide only"],"The person is not moving enough air.","respfailure","(hypercapnic)"]
+["Type 2 respiratory failure means:",["Low oxygen with high carbon dioxide","High oxygen with low carbon dioxide","Normal gases with fever","Low carbon dioxide only"],"The person is not moving enough air.","respfailure","(hypercapnic)"],
+["Which is the antidote for paracetamol overdose?",["Acetylcysteine","Naloxone","Vitamin K","Protamine"],"Acetylcysteine protects the liver from the harmful by-product of paracetamol.","epistaxis","Acetylcysteine"],
+["Which drug reverses heparin?",["Protamine","Vitamin K","Acetylcysteine","Atropine"],"Protamine binds heparin. It reverses low molecular weight heparin only partly.","embolism","Protamine"],
+["A patient on warfarin is bleeding with a high INR. Which drug helps reverse it?",["Vitamin K","Protamine","Naloxone","Acetylcysteine"],"Warfarin blocks vitamin K dependent clotting factors. Urgent bleeding may also need prothrombin complex concentrate.","embolism","Vitamin K"],
+["Why is heparin continued when warfarin is first started for pulmonary embolism?",["Warfarin takes several days to work","Warfarin only works with oxygen","Heparin lowers the INR","Heparin prevents all bleeding"],"Overlap them until the INR is in range.","embolism","must overlap with heparin"],
+["How does apixaban work?",["It blocks clotting factor Xa","It dissolves the clot at once","It blocks vitamin K","It stops platelets being made"],"Less factor Xa activity means less thrombin and fibrin.","embolism","factor Xa"],
+["A patient on TB treatment reports blurred vision and poor colour vision. Which drug is the likely cause?",["Ethambutol","Rifampicin","Pyrazinamide","Pyridoxine"],"Ethambutol can harm the optic nerve. Report eye changes early.","tb","eye changes"],
+["A patient on TB treatment is worried about orange urine. What do you say?",["It is a harmless effect of rifampicin","Stop all the drugs today","It means liver failure","It is caused by ethambutol"],"Rifampicin colours body fluids. Jaundice is different and must be reported.","tb","orange urine"],
+["Why is pyridoxine given with isoniazid?",["To prevent nerve damage and numbness","To stop orange urine","To protect the eyes","To kill more TB germs"],"Isoniazid can cause peripheral neuropathy, and pyridoxine (vitamin B6) helps prevent it.","tb","pyridoxine for isoniazid"],
+["A woman starting rifampicin uses oral contraceptive pills. What is the key advice?",["The pill may fail, so discuss another method","The pill becomes stronger","No change is needed","Take the pill with pyridoxine only"],"Rifampicin speeds up the breakdown of many medicines.","tb","weakens many drugs"],
+["Which effects should you warn a patient about after salbutamol?",["Tremor and a fast heartbeat","Orange urine and numbness","Deafness and tinnitus","Black stool and jaundice"],"Salbutamol also stimulates beta receptors outside the lungs.","asthma","warn of tremor"],
+["Why should the mouth be rinsed after an inhaled corticosteroid?",["To prevent oral thrush","To prevent tremor","To help the drug reach the lungs","To prevent cough medicine interaction"],"Steroid left in the mouth allows Candida to grow.","asthma","thrush"],
+["Ipratropium needs care in which patient?",["One with glaucoma or urinary retention","One with a sore throat","One with eczema","One with a fracture"],"Its anticholinergic action can raise eye pressure and worsen retention.","asthma","urinary retention"],
+["In asthma, a long-acting bronchodilator must always be given with:",["An inhaled corticosteroid","An antibiotic","A cough suppressant","An antihistamine"],"Alone it can hide worsening inflammation and raise the risk of severe attacks.","asthma","without inhaled steroid"],
+["Which injection must never be given intravenously?",["Benzathine penicillin","Crystalline benzylpenicillin","Ceftriaxone","Furosemide"],"It is a slow-release muscle preparation and is dangerous in a vein.","pharyngitis","Never give IV"],
+["What does clavulanate add to amoxicillin?",["It protects amoxicillin from bacterial enzymes","It lowers fever","It prevents penicillin allergy","It makes the dose last a week"],"Some bacteria make enzymes that destroy amoxicillin.","sinusitis","Clavulanate protects"],
+["How should a patient take doxycycline?",["Sitting upright with plenty of water","Lying down at bedtime","With milk","Together with antacids"],"It can burn the oesophagus, and milk, iron and antacids reduce absorption.","sinusitis","Take upright"],
+["What happens if a decongestant nasal spray is used for too long?",["Rebound congestion","Permanent cure","Hearing loss","Low blood sugar"],"The blockage returns worse when the spray wears off.","rhinitis","rebound congestion"],
+["How should a steroid nasal spray be aimed?",["Away from the septum","Straight at the septum","Upwards with the head tilted far back","Into the mouth"],"Spraying the septum can cause irritation and nosebleeds.","rhinitis","away from the septum"],
+["Which pain medicine should be avoided after a child's tonsillectomy?",["Codeine","Paracetamol","Ibuprofen under supervision","Cool drinks for comfort"],"Some children turn codeine into morphine very fast, which can stop breathing.","tonsillitis","codeine"],
+["Which checks matter most for a patient on gentamicin?",["Kidney function and hearing","Blood sugar and vision","Liver size and skin colour","Thyroid function and weight"],"Gentamicin can damage the kidneys and the inner ear.","pneumonia","ringing ears"],
+["A patient is on furosemide for pulmonary oedema. What do you monitor?",["Urine output, weight, potassium and blood pressure","Hearing only","INR","Peak flow only"],"It removes salt and water, so dehydration and low potassium can follow.","oedema","daily weight"],
+["After dexamethasone for croup, why keep observing?",["The effect takes a few hours","It works at once then stops","It causes stridor","It is only a painkiller"],"The airway can still worsen before the steroid acts.","croup","effect takes a few hours"],
+["Why watch a child for hours after nebulised adrenaline?",["Symptoms can return as it wears off","It causes sleep for days","It lowers the heart rate","It treats only the fever"],"Its effect is short, so swelling can come back.","croup","symptoms can return"],
+["Why keep monitoring after naloxone?",["It may wear off before the opioid does","It always causes asthma","It raises opioid levels","It works only after a day"],"Breathing can slow again.","respfailure","wears off"],
+["Tranexamic acid needs great care in a patient with:",["A history of blood clots","A blocked nose","Mild fever","Allergic rhinitis"],"It slows clot breakdown, which can add to thrombosis.","epistaxis","Thrombosis or clot history"],
+["What should a patient avoid while taking metronidazole?",["Alcohol","Water","Bananas","Walking"],"Together they can cause flushing, vomiting and feeling very unwell.","abscess","no alcohol"],
+["On percussion the chest is stony dull and breath sounds are absent. What does this suggest?",["Pleural effusion","Pneumothorax","Asthma","Acute bronchitis"],"Fluid gives a stony dull note. Air gives a hyper-resonant one.","effusion","stony dull"],
+["A child has a button battery in the nose. What is the right action?",["Treat as an emergency and refer for removal at once","Wait to see if it comes out","Wash it out with saline drops","Give an antihistamine"],"A battery burns tissue quickly, and liquids make it worse.","foreignbody","Battery"],
+["After a blow to the nose there is a soft bilateral swelling of the septum. Why is it urgent?",["A septal haematoma can destroy the cartilage","It will cause asthma","It is a normal bruise","It always means a brain injury"],"The cartilage loses its blood supply, so it needs draining.","septum","haematoma"],
+["Hoarseness lasting how long must be examined?",["3 weeks or more","2 days","5 days","Only after a year"],"Long-standing hoarseness can be a warning of laryngeal cancer.","laryngitis","3 weeks or more"],
+["How does CPAP help in obstructive sleep apnoea?",["It holds the airway open with air pressure","It makes the person sleep less","It dries the airway","It shrinks the lungs"],"Positive pressure splints the upper airway during sleep.","osa","CPAP"],
+["Which nasal finding must be investigated and not assumed to be a simple polyp?",["A one-sided or bleeding mass","Pale soft masses on both sides","Clear discharge","Sneezing"],"A one-sided or bleeding mass may be a tumour.","polyps","one-sided or bleeding mass"],
+["Why are antibiotics not routinely given for acute bronchitis?",["It is mostly viral","It never causes cough","Antibiotics cause bronchitis","It is an allergy"],"Antibiotics do not treat viruses and they add resistance and side effects.","bronchitis","mostly viral"],
+["An infant has a first episode of wheeze after a cold. What is most likely?",["Bronchiolitis","COPD","Lung cancer","Obstructive sleep apnoea"],"Support breathing and feeding.","bronchiolitis","first wheeze"],
+["Which test confirms bronchiectasis?",["High resolution CT","Throat swab","Peak flow","Skin prick test"],"HRCT shows the widened airways.","bronchiectasis","HRCT"],
+["What can a pulse oximeter NOT tell you?",["How much carbon dioxide is retained","The oxygen saturation","The pulse rate","Whether saturation is falling"],"A good saturation on oxygen can hide rising carbon dioxide.","respiratory","oxygen saturation only"],
+["A patient on oxygen becomes unusually sleepy. What should you suspect?",["Carbon dioxide retention","Good recovery","Low blood sugar only","Ear infection"],"Call for review and check blood gases.","respfailure","may be retaining"],
+["A smoker coughs up blood and is losing weight. What is the priority?",["Investigate for lung cancer and TB","Give cough syrup","Reassure and review in a year","Treat as allergy"],"These are warning signs that need tests.","lungcancer","haemoptysis or weight loss"],
+["Why is a person with cured TB still followed up?",["Lung damage can remain or appear later","TB cure causes asthma at once","To continue RHZE for life","To stop vaccination"],"Post-TB lung disease can cause breathlessness and repeated infection.","ptld","24 months"],
+["Low oxygen that does not correct, both lungs affected, not explained by the heart. Which condition?",["ARDS","Croup","Sinusitis","Pneumothorax"],"Leaky capillaries fill the alveoli in both lungs.","ards","not heart"]
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
-function start(){order=shuffle(Q);n=score=0;missed=[];show()}
+// What this phone has seen: {question: {n: times answered, miss: true if last answer was wrong}}
+const KEY='oa-quiz-resp',ROUND=20;
+let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function remember(q,ok){seen[q]={n:((seen[q]||{}).n||0)+1,miss:!ok};try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}
+// Never-seen first (newest first), then ones you got wrong, then the least practised
+const rank=r=>{const h=seen[r[0]];if(!h)return Q.indexOf(r)>=20?0:1;return h.miss?2:2+h.n};
+function start(){order=shuffle(shuffle(Q).sort((a,b)=>rank(a)-rank(b)).slice(0,ROUND));n=score=0;missed=[];show()}
 function show(){
   box.textContent='';bunny.src='bunny.webp';
   if(n===order.length)return end();
@@ -53,7 +99,7 @@ function show(){
   const h=el('h3',q);box.appendChild(h);
   const buttons=shuffle(opts).map(o=>{const b=el('button',o);box.appendChild(b);return b});
   buttons.forEach(b=>b.onclick=()=>{
-    const ok=b.textContent===opts[0];
+    const ok=b.textContent===opts[0];remember(q,ok);
     buttons.forEach(x=>{x.disabled=true;if(x.textContent===opts[0]){x.classList.add('right');x.textContent+=' ✓'}});
     if(ok){score++;say.textContent='Well done!'}else{b.classList.add('wrong');b.textContent+=' ✗';missed.push(order[n]);say.textContent='Good try. Read why, then carry on.';bunny.src='bunny-black.webp'}
     const c=el('div','','card');c.appendChild(el('p',why));
@@ -69,7 +115,9 @@ function end(){
     box.appendChild(el('h3','Revise these'));
     missed.forEach(([q,opts,why,pg,find])=>{const c=el('div','','card');c.style.marginBottom='10px';c.append(el('b',q),el('p','Answer: '+opts[0]+'. '+why));const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);c.appendChild(a);box.appendChild(c)});
   }
-  const again=el('button','Try again');again.onclick=start;box.appendChild(again);
+  const done=Q.filter(r=>seen[r[0]]).length;
+  box.appendChild(el('p','You have tried '+done+' of '+Q.length+' questions on this phone.'));
+  const again=el('button','Next round');again.onclick=start;box.appendChild(again);
 }
 start();
 </script>
