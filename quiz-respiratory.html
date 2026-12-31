@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Respiratory quiz | OmnasiAtlas</title><link rel="stylesheet" href="style.css">
+<style>
+button{display:block;width:100%;text-align:left;font:inherit;color:#000;background:#f6f8e8;border:2px solid #000;border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer}
+button:disabled{cursor:default;color:#000}
+button.right{background:#9fd07a;font-weight:bold}
+button.wrong{background:#f2b8a8}
+.coach{display:flex;gap:12px;align-items:center}
+.coach img{width:80px;flex:none}
+.bar{height:10px;background:#f6f8e8;border-radius:10px;overflow:hidden}
+.bar div{height:100%;background:#3f5a1d}
+</style></head><body>
+<p><a href="index.html#test">← Test Yourself</a></p>
+<h1>Respiratory quiz</h1>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions. Take your time.</p></div>
+<div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
+<script>
+// question, four options (the FIRST is the right one; they are shuffled on screen), why, page to revise
+const Q=[
+["Where does gas exchange mainly take place?",["Alveoli","Trachea","Main bronchi","Larynx"],"Alveoli have very thin walls surrounded by capillaries.","respiratory"],
+["Why does inhaled material more often go into the right lung?",["The right main bronchus is wider, shorter and more vertical","The right lung has two lobes","The left bronchus has no cartilage","The heart pushes air to the right"],"Its shape and angle make it the easier path.","respiratory"],
+["During quiet inspiration, what happens first?",["The diaphragm contracts and chest volume increases","Alveolar pressure rises above atmospheric","The abdominal muscles contract","The lungs recoil"],"Volume rises, pressure falls, and air flows in.","respiratory"],
+["An adult is bleeding from the nose. What position is correct?",["Sitting up, leaning forward, pinching the soft part","Lying flat","Head tilted back","Lying on the back with legs raised"],"Leaning forward stops blood running into the throat and airway.","epistaxis"],
+["Which symptom most strongly suggests allergic rather than infective rhinitis?",["Itchy nose and eyes","Sore throat","Fever","Thick yellow discharge"],"Histamine released in allergy causes itching.","rhinitis"],
+["Which finding suggests bacterial sinusitis?",["Symptoms for 10 days or more without improvement","Clear discharge for 2 days","Sneezing","Itchy eyes"],"Ten days without improvement, or getting worse after improving, points to bacteria.","sinusitis"],
+["Why must streptococcal sore throat be treated fully?",["To prevent rheumatic fever","To prevent asthma","To prevent nasal polyps","To stop snoring"],"Antibodies against strep can later damage the heart valves.","pharyngitis"],
+["After tonsillectomy a child keeps swallowing and the pulse is rising. What do you suspect?",["Bleeding","Hunger","Normal recovery","A blocked ear"],"Frequent swallowing means blood may be trickling down. Call the surgeon.","tonsillitis"],
+["A child has a barking cough and stridor. Why should you keep the child calm?",["Crying increases airway obstruction","Crying causes fever","Calm children drink less","It cures the virus"],"Fast, forceful breathing through a narrow airway makes stridor worse.","croup"],
+["A child is drooling, has high fever and sits leaning forward. What do you do?",["Keep calm and upright and call airway help","Examine the throat with a spatula","Lay the child flat","Send home with syrup"],"This looks like epiglottitis; touching the throat can block the airway.","epiglottitis"],
+["Why is antitoxin given as soon as diphtheria is suspected?",["It can only neutralise toxin that is still circulating","It kills the bacteria","It removes the membrane","It replaces vaccination"],"Toxin already in the tissues cannot be reversed.","diphtheria"],
+["Which nursing sign is typical of pertussis in a young infant?",["Pauses in breathing, sometimes without a whoop","Bull neck","One-sided nasal discharge","Grey throat membrane"],"Small infants may have apnoea instead of the whoop.","pertussis"],
+["A 9-month-old has a cough, breathes 54 per minute, has no danger signs and feeds well. How do you classify?",["Pneumonia: oral amoxicillin and review","Severe pneumonia","Cough or cold, no antibiotic","Asthma attack"],"50 or more breaths per minute at 2 to 11 months is fast breathing.","pneumonia"],
+["Which patient with pneumonia should be admitted?",["An adult with a respiratory rate of 30 and cyanosis","An adult eating well with a rate of 18","An adult with a mild sore throat","An adult whose fever has settled"],"Cyanosis and a rate above 25 are admission criteria.","pneumonia"],
+["The first 2 months of treatment for drug-susceptible adult TB use:",["Rifampicin, isoniazid, pyrazinamide and ethambutol","Rifampicin only","Amoxicillin and gentamicin","Isoniazid and pyridoxine only"],"RHZE for 2 months, then RH for 4 months.","tb"],
+["In a severe asthma attack, which sign is the most worrying?",["A silent chest","Loud wheeze","Cough at night","Sneezing"],"A silent chest means very little air is moving.","asthma"],
+["Why is oxygen given carefully, to a target, in some people with COPD?",["Too much can raise carbon dioxide","Oxygen causes infection","It lowers blood pressure sharply","It dries up all sputum"],"Those who retain CO2 are often kept at 88 to 92%.","copd"],
+["Which signs suggest tension pneumothorax?",["Severe distress, low BP and distended neck veins","Barking cough and fever","Runny nose and itching","Daytime sleepiness and snoring"],"It is an emergency diagnosed clinically: act before the X-ray.","pneumothorax"],
+["A woman becomes suddenly breathless after surgery and has a swollen calf. What is most likely?",["Pulmonary embolism","Bronchiectasis","Sinusitis","Lung abscess"],"A leg clot has probably travelled to the lung. Do not massage the calf.","embolism"],
+["Type 2 respiratory failure means:",["Low oxygen with high carbon dioxide","High oxygen with low carbon dioxide","Normal gases with fever","Low carbon dioxide only"],"The person is not moving enough air.","respfailure"]
+];
+const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
+let n,score,missed,order;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+function start(){order=shuffle(Q);n=score=0;missed=[];show()}
+function show(){
+  box.textContent='';bunny.src='bunny.webp';
+  if(n===order.length)return end();
+  const [q,opts,why,pg]=order[n];
+  say.textContent='You can do this.';
+  const bar=el('div','','bar'),fill=el('div');fill.style.width=(n/order.length*100)+'%';bar.appendChild(fill);
+  box.append(el('p','Question '+(n+1)+' of '+order.length),bar);
+  const h=el('h3',q);box.appendChild(h);
+  const buttons=shuffle(opts).map(o=>{const b=el('button',o);box.appendChild(b);return b});
+  buttons.forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===opts[0];
+    buttons.forEach(x=>{x.disabled=true;if(x.textContent===opts[0]){x.classList.add('right');x.textContent+=' ✓'}});
+    if(ok){score++;say.textContent='Well done!'}else{b.classList.add('wrong');b.textContent+=' ✗';missed.push(order[n]);say.textContent='Good try. Read why, then carry on.';bunny.src='bunny-black.webp'}
+    const c=el('div','','card');c.appendChild(el('p',why));
+    const a=el('a','Read the notes');a.href=pg+'.html';a.target='_blank';c.appendChild(a);
+    const next=el('button',n+1===order.length?'See my score':'Continue');next.onclick=()=>{n++;show();scrollTo(0,0)};
+    box.append(c,next);next.scrollIntoView({block:'nearest'});
+  });
+}
+function end(){
+  say.textContent=score>=16?'Excellent work!':score>=10?'Nice effort. You are getting there.':'Every try shows you what to revise.';
+  box.appendChild(el('h2','You scored '+score+' of '+order.length));
+  if(missed.length){
+    box.appendChild(el('h3','Revise these'));
+    missed.forEach(([q,opts,why,pg])=>{const c=el('div','','card');c.style.marginBottom='10px';c.append(el('b',q),el('p','Answer: '+opts[0]+'. '+why));const a=el('a','Read the notes');a.href=pg+'.html';c.appendChild(a);box.appendChild(c)});
+  }
+  const again=el('button','Try again');again.onclick=start;box.appendChild(again);
+}
+start();
+</script>
+</body></html>
