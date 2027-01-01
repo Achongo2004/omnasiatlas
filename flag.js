@@ -1,4 +1,4 @@
-// OmnasiAtlas "Flag" box: note anything questionable while reading. Saved only in this browser.
+// OmnasiAtlas "Flag" box: note anything questionable while reading. Each flag is kept in this browser and sent to the review sheet.
 (function () {
   var key = 'oa-flags', flags = [];
   function load() { try { flags = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {} }
@@ -8,6 +8,23 @@
     if (css) el.style.cssText = css;
     if (text) el.textContent = text;
     return el;
+  }
+  var sheet = 'https://olmarithi.app.n8n.cloud/webhook/omnasiatlas-flag', sending = {};
+  function who() { try { return localStorage.getItem('oa-flag-name') || ''; } catch (e) { return ''; } }
+  // Send every flag that has not reached the sheet yet. Anything that fails is tried again next time.
+  function post() {
+    load();
+    flags.filter(function (f) { return !f.sent && !sending[f.id]; }).forEach(function (f) {
+      sending[f.id] = true;
+      fetch(sheet, { method: 'POST', keepalive: true, body: new URLSearchParams({ name: who(), page: f.page, title: f.title, quote: f.quote, note: f.note }) })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          load(); flags.forEach(function (x) { if (x.id === f.id) x.sent = true; }); store(); draw();
+          msg.textContent = 'Sent to the review sheet ✓';
+        })
+        .catch(function () { msg.textContent = 'Saved here. Not sent yet; it will try again when you are online.'; })
+        .then(function () { delete sending[f.id]; });
+    });
   }
   var page = location.pathname.split('/').pop() || 'index.html';
   var title = document.title.split('|')[0].trim();
@@ -22,16 +39,20 @@
   quote.rows = 2; note.rows = 4;
   quote.placeholder = 'Select words on the page first, or type them';
   note.placeholder = 'What is unclear or looks wrong?';
+  var name = make('input', field);
+  name.placeholder = 'Your first name';
+  name.value = who();
+  name.onchange = function () { try { localStorage.setItem('oa-flag-name', name.value.trim()); } catch (e) {} };
   var save = make('button', btn + 'background:#3f5a1d;color:#fff', 'Save flag');
   var msg = make('p', 'color:#8a2b1d;margin:6px 0');
-  var send = make('button', btn + 'background:#D5D8A8;margin:0 0 6px', 'Send or copy all flags');
+  var send = make('button', btn + 'background:#D5D8A8;margin:0 0 6px', 'Share or copy all flags');
   var copyBox = make('textarea', field + ';display:none');
   copyBox.rows = 8; copyBox.readOnly = true;
   var list = make('div');
   [close, make('h3', 'margin:4px 0 8px', '🚩 Flag'),
-   make('label', '', 'The part (optional)'), quote, make('label', '', 'My question or comment'), note, save, msg,
+   make('label', '', 'The part (optional)'), quote, make('label', '', 'My question or comment'), note, make('label', '', 'Your name (optional)'), name, save, msg,
    make('h4', 'margin:14px 0 6px', 'All my flags'), send, copyBox,
-   make('p', 'font-size:.85rem;color:#444;margin:0', 'Saved on this phone or computer only, until you send them.'), list
+   make('p', 'font-size:.85rem;color:#444;margin:0', 'Flags go to the OmnasiAtlas review sheet. Do not type patient details.'), list
   ].forEach(function (el) { panel.appendChild(el); });
 
   function draw() {
@@ -47,9 +68,10 @@
       box.appendChild(link);
       if (f.quote) box.appendChild(make('div', 'font-style:italic', '“' + f.quote + '”'));
       box.appendChild(make('div', '', f.note));
+      box.appendChild(make('small', 'color:#555;display:block', f.sent ? 'Sent ✓' : 'Waiting to send'));
       var del = make('button', 'border:0;background:none;text-decoration:underline;padding:4px 0', 'Delete');
       del.onclick = function () {
-        if (!confirm('Delete this flag?')) return;
+        if (!confirm('Delete this flag from this device? A sent flag stays in the sheet.')) return;
         load(); flags = flags.filter(function (x) { return x.id !== f.id; }); store(); draw();
       };
       box.appendChild(del);
@@ -66,9 +88,10 @@
     load();
     flags.push({ id: String(Date.now()), page: page, title: title, quote: quote.value.trim(), note: note.value.trim() });
     var ok = store();
-    msg.textContent = ok ? 'Saved ✓' : 'This browser would not save it. Use Send or copy now.';
+    msg.textContent = ok ? 'Saved. Sending…' : 'This browser would not save it. Use Send or copy now.';
     if (ok) quote.value = note.value = '';
     draw();
+    if (ok) post();
   };
   send.onclick = function () {
     load(); draw();
@@ -92,5 +115,6 @@
   // Outside <body>, so the highlighter leaves it alone.
   document.documentElement.appendChild(tab);
   document.documentElement.appendChild(panel);
-  load(); draw();
+  load(); draw(); post();
+  window.addEventListener('online', post);
 })();
