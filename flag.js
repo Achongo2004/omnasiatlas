@@ -9,7 +9,7 @@
     if (text) el.textContent = text;
     return el;
   }
-  var sheet = 'https://olmarithi.app.n8n.cloud/webhook/omnasiatlas-flag', sending = {};
+  var sheet = 'https://script.google.com/macros/s/AKfycbwjxj6vyVPZE68O3wd42eOWF1gekmXgciVjwkfVh5cGBlvSRFIy18D2K1_-yT52OAw/exec', sending = {};
   function who() { try { return localStorage.getItem('oa-flag-name') || ''; } catch (e) { return ''; } }
   // Send every flag that has not reached the sheet yet. Anything that fails is tried again next time.
   function post() {
@@ -19,6 +19,11 @@
       fetch(sheet, { method: 'POST', keepalive: true, body: new URLSearchParams({ name: who(), page: f.page, title: f.title, quote: f.quote, note: f.note }) })
         .then(function (res) {
           if (!res.ok) throw new Error(res.status);
+          return res.text();
+        })
+        .then(function (reply) {
+          // The script answers "ok" only when the row is really in the sheet.
+          if (reply.trim() !== 'ok') throw new Error('not saved');
           load(); flags.forEach(function (x) { if (x.id === f.id) x.sent = true; }); store(); draw();
           msg.textContent = 'Sent to the review sheet ✓';
         })
