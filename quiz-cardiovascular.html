@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Cardiovascular quiz | OmnasiAtlas</title><link rel="stylesheet" href="style.css">
+<style>
+button{display:block;width:100%;text-align:left;font:inherit;color:#000;background:#f6f8e8;border:2px solid #000;border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer}
+button:disabled{cursor:default;color:#000}
+button.right{background:#9fd07a;font-weight:bold}
+button.wrong{background:#f2b8a8}
+.coach{display:flex;gap:12px;align-items:center}
+.coach img{width:80px;flex:none}
+.bar{height:10px;background:#f6f8e8;border-radius:10px;overflow:hidden}
+.bar div{height:100%;background:#3f5a1d}
+</style></head><body>
+<p><a href="index.html#test">← Test Yourself</a></p>
+<h1>Cardiovascular quiz</h1>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 70. Take your time.</p></div>
+<div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
+<script>
+// question, four options (the FIRST is the right one; they are shuffled on screen), why, page to revise, words to jump to
+const Q=[
+["Which side of the heart pumps blood to the body?", ["The left side", "The right side", "Both atria only", "The pericardium"], "The left ventricle pushes blood round the whole body, so its wall is thickest.", "cardiovascular", "left ventricle wall is the thickest"],
+["Where does the heartbeat normally start?", ["Sinoatrial node", "Atrioventricular node", "Purkinje fibres", "Bundle of His"], "It is the natural pacemaker in the right atrium.", "cardiovascular", "natural pacemaker"],
+["When do the coronary arteries fill mostly?", ["While the heart relaxes", "While the heart contracts", "Only during exercise", "Only during sleep"], "Contracting muscle squeezes the small vessels shut.", "cardiovascular", "Coronary blood flows mostly"],
+["What is cardiac output for 80 beats a minute and 60 mL a beat?", ["4.8 litres a minute", "1.4 litres a minute", "8.0 litres a minute", "14 litres a minute"], "Heart rate multiplied by stroke volume.", "cardiovascular", "stroke volume of 60"],
+["Which vessels mainly control resistance and blood pressure?", ["Arterioles", "Capillaries", "Venules", "Large veins"], "They narrow or widen to change resistance.", "cardiovascular", "Main site of resistance"],
+["Which sign suggests mainly left-sided heart failure?", ["Breathlessness with lung crackles", "Swollen liver", "Full neck veins only", "Swollen ankles only"], "Blood backs up from the left side into the lungs.", "heartfailure", "left side into the lungs"],
+["Why weigh a patient with heart failure every day?", ["It shows fluid change early", "It measures muscle growth", "It sets the oxygen dose", "It shows the heart rhythm"], "Rising weight means fluid is collecting.", "heartfailure", "weight shows fluid best"],
+["What does a cracked fatty plaque in a heart artery lead to?", ["A clot that can block the artery", "A hole between the chambers", "A leaking valve at birth", "A slow thyroid"], "The clot forms on the crack.", "cad", "cap cracks"],
+["Which of these risks can a person change?", ["Smoking", "Age", "Male sex", "Family history"], "Stopping smoking lowers the risk.", "cad", "Can be changed"],
+["Stable angina is usually:", ["Brought on by activity and eased by rest", "Present only during sleep", "Never eased by rest", "Caused by a lung infection"], "The narrow artery cannot meet the extra need.", "angina", "Comes with activity or strong feelings"],
+["Angina pain is not gone 5 minutes after the first dose. What should happen?", ["Call an ambulance or get to hospital", "Wait another hour", "Go for a walk", "Eat a heavy meal"], "It may be a heart attack.", "angina", "5 minutes after the first dose, call"],
+["What must be checked before giving glyceryl trinitrate?", ["Blood pressure and recent sildenafil use", "Height and shoe size", "Blood group only", "Hearing"], "Together they can drop the pressure dangerously.", "angina", "Do not give if the top blood pressure"],
+["In suspected heart attack, how soon should a heart tracing be done?", ["Within 10 minutes", "Within 2 hours", "Next morning", "After discharge"], "It guides urgent treatment.", "acs", "Within 10 minutes"],
+["Which blood test shows heart muscle damage?", ["Troponin", "Blood group", "Sodium only", "Urea only"], "Troponin leaks from injured muscle cells.", "acs", "Troponin rises"],
+["Which germ triggers rheumatic fever?", ["Group A streptococcus", "Tuberculosis germ", "Malaria parasite", "Salmonella"], "The body's defence then attacks its own tissues.", "rheumatic", "group A streptococcus"],
+["Why are penicillin injections given for years?", ["To prevent repeat attacks", "To cure a scarred valve", "To lower blood pressure", "To thin the blood"], "Each new attack adds valve damage.", "rheumatic", "Prevent new attacks"],
+["A valve that does not open fully is called:", ["Stenosis", "Regurgitation", "Aneurysm", "Embolus"], "Regurgitation means it leaks.", "valves", "does not open fully"],
+["Which replacement valve needs warfarin for life?", ["A metal valve", "An animal tissue valve", "No valve needs it", "A natural valve"], "Clots form easily on metal.", "valves", "needs warfarin for life"],
+["What is done before antibiotics in infective endocarditis?", ["Blood cultures", "A stress test", "A barium meal", "A skin biopsy"], "An early dose can hide the germ.", "endocarditis", "Blood samples first"],
+["Which fingertip lumps in endocarditis are painful?", ["Osler nodes", "Janeway lesions", "Heberden nodes", "Skin tags"], "Janeway marks are painless.", "endocarditis", "painful fingertip lumps"],
+["Pericarditis pain is typically eased by:", ["Sitting forward", "Lying flat", "Deep breathing", "Coughing"], "Leaning forward takes pressure off the inflamed layers.", "pericarditis", "better sitting forward"],
+["Which set of signs suggests cardiac tamponade?", ["Low pressure, full neck veins, faint heart sounds", "High pressure, flat neck veins, loud sounds", "Fever, rash, sore throat", "Cough, wheeze, sneezing"], "Known as the Beck triad.", "pericarditis", "Beck triad"],
+["The commonest cause of myocarditis is:", ["A virus", "A fracture", "Iron lack", "Dust"], "Viral illness often comes first.", "myocarditis", "virus is to blame"],
+["Why must a patient with myocarditis avoid hard exercise?", ["It can start a dangerous beat", "It raises blood sugar too little", "It causes deafness", "It stops digestion"], "Exercise can worsen the injury.", "myocarditis", "exercise can worsen"],
+["Which heart muscle disease gives a stretched, weak chamber?", ["Dilated", "Hypertrophic", "Restrictive", "Constrictive pericarditis"], "Dilated means enlarged and weak.", "cardiomyopathy", "Stretched and weak"],
+["Pregnancy-linked cardiomyopathy appears:", ["Late pregnancy to about 5 months after birth", "Only in the first month of pregnancy", "Only after age 70", "Only in childhood"], "Do not dismiss breathlessness after birth.", "cardiomyopathy", "5 months after birth"],
+["Sinus bradycardia in an adult means a rate below:", ["60 a minute", "100 a minute", "90 a minute", "120 a minute"], "The usual range is 60 to 100.", "sinus", "Below 60"],
+["What is the best approach to sinus tachycardia?", ["Find and treat the cause", "Shock at once", "Give atropine", "Restrict all fluids"], "The fast rate is usually the body making up for a problem.", "sinus", "Look for the cause"],
+["What is the great danger of atrial fibrillation?", ["Stroke", "Deafness", "Fracture", "Jaundice"], "Still blood in the atria can clot.", "atrial", "Blood left sitting"],
+["How does atrial fibrillation feel at the pulse?", ["Completely irregular", "Perfectly regular", "Absent always", "Regular and slow"], "Signals reach the ventricles unevenly.", "atrial", "Completely irregular"],
+["Which rhythm needs an immediate shock?", ["Ventricular fibrillation", "Sinus rhythm", "First degree block", "Sinus bradycardia"], "The ventricles only tremble and no blood moves.", "ventricular", "Chaotic wavy line"],
+["Torsades de pointes is linked to:", ["A long QT interval", "A short nap", "High iron", "A long PR interval only"], "Low magnesium, potassium and some medicines contribute.", "ventricular", "Twisting wide spikes"],
+["In complete (third degree) heart block:", ["The upper and lower chambers beat separately", "Every beat gets through quickly", "The rate is always very fast", "Only one valve closes"], "No signals pass through the relay point.", "block", "beat separately"],
+["First degree block shows:", ["A long PR interval with every beat getting through", "No P waves", "Saw-tooth waves", "Chaotic lines"], "The signal is slow but not lost.", "block", "Signal slow"],
+["Why is a baby with a simple hole between chambers usually pink at first?", ["Blood with oxygen crosses from left to right", "Blood skips the body", "The lungs are closed", "The heart has stopped"], "The left side pushes harder.", "shunts", "usually pink"],
+["Which defect gives a continuous machine-like murmur?", ["Patent ductus arteriosus", "Atrial septal defect", "Coarctation", "Tricuspid atresia"], "The fetal tube between the big arteries stays open.", "shunts", "Continuous"],
+["Strong arm pulses with weak leg pulses suggest:", ["Coarctation of the aorta", "Pulmonary stenosis", "Mitral leak", "Atrial septal defect"], "The narrowing is beyond the arm arteries.", "obstructive", "Strong arm pulses"],
+["Which drug keeps the fetal tube open in a sick newborn?", ["Alprostadil", "Ibuprofen", "Warfarin", "Atropine"], "It is a prostaglandin.", "obstructive", "drip to keep the fetal tube open"],
+["During a blue spell, what position helps?", ["Knees to chest", "Flat with legs straight", "Head down only", "Standing"], "It sends more blood to the lungs.", "cyanotic", "knees to chest"],
+["How many problems make up tetralogy of Fallot?", ["Four", "Two", "Six", "Three"], "Tetra means four.", "cyanotic", "tetralogy of Fallot"],
+["Under the 2024 European guideline, hypertension in clinic starts at:", ["140/90 or higher", "120/70 or higher", "100/60 or higher", "180/120 or higher"], "120 to 139 over 70 to 89 is called elevated.", "hypertension", "140 / 90 or higher"],
+["What happens if the blood pressure cuff is too small?", ["It reads too high", "It reads too low", "It reads zero", "Nothing changes"], "Always use the right size.", "hypertension", "small cuff reads too high"],
+["What makes very high blood pressure an emergency?", ["New organ damage", "A headache alone", "Older age", "A family history"], "Ask whether an organ is being hurt now.", "hypertensivecrisis", "new organ damage"],
+["Why not drop pressure to normal at once?", ["Organs may get too little blood", "The drug stops working", "It raises sugar", "It causes fever"], "The brain and kidneys have adjusted to high pressure.", "hypertensivecrisis", "too little blood"],
+["Pulmonary hypertension is high pressure in the:", ["Lung arteries", "Arm arteries", "Leg veins", "Liver"], "An arm cuff cannot measure it.", "pulmonaryhypertension", "lung circuit"],
+["Which medicine must not be mixed with sildenafil?", ["Nitrates", "Paracetamol", "Penicillin", "Furosemide"], "Blood pressure can fall dangerously.", "pulmonaryhypertension", "Nitrate medicines"],
+["Atherosclerosis is:", ["Fatty plaques inside artery walls", "Swollen vein valves", "Fluid around the heart", "An infected valve"], "It narrows and hardens arteries.", "atherosclerosis", "fatty plaques"],
+["Calf pain on walking that stops with rest is called:", ["Claudication", "Gangrene", "Syncope", "Orthopnoea"], "A narrow artery cannot supply the working muscle.", "pad", "intermittent claudication"],
+["Which ankle-brachial index is abnormal?", ["0.90 or below", "1.10", "1.00", "1.20"], "It is ankle pressure divided by arm pressure.", "pad", "0.90 or below"],
+["Which two signs show an ischaemic limb is in greatest danger?", ["Numbness and paralysis", "Pain and warmth", "Redness and itching", "Swelling and fever"], "The nerves and muscles are dying.", "limbischaemia", "limb is dying"],
+["A sudden cold, pale, pulseless leg needs:", ["An urgent vascular surgeon", "A hot water bottle", "Massage", "Review next week"], "Time saves the limb.", "limbischaemia", "surgeon"],
+["What must you not do to a leg with a suspected deep clot?", ["Massage it", "Measure it", "Look at it", "Raise it when sitting"], "A piece may break off and reach the lung.", "dvt", "Do not massage"],
+["Which is part of Virchow's triad?", ["Slow blood flow", "Low sugar", "High sodium", "Fever"], "The others are vessel injury and sticky blood.", "dvt", "Virchow"],
+["What must be checked before leg compression?", ["The artery supply", "The eyesight", "The blood group", "The height"], "Squeezing a poorly supplied leg can damage it.", "varicose", "Check pulses before compression"],
+["Venous ulcers usually form:", ["Above the inner ankle", "On the scalp", "On the toe tips", "Behind the ear"], "Toe ulcers suggest poor artery supply.", "varicose", "above the inner ankle"],
+["Sudden tearing chest pain going to the back suggests:", ["Aortic dissection", "Indigestion only", "Asthma", "Varicose veins"], "The inner wall of the aorta has torn.", "aneurysm", "sudden severe tearing pain"],
+["What is the usual colour order in Raynaud's?", ["White, blue, red", "Red, white, yellow", "Blue, green, white", "Yellow, red, black"], "No blood, low oxygen, then blood rushes back.", "raynaud", "white"],
+["Which is a late sign of blood loss, especially in the young?", ["Low blood pressure", "Fast pulse", "Cold skin", "Thirst"], "The body holds the pressure up for a while.", "hypovolaemic", "a late sign"],
+["Why measure hourly urine in shock?", ["It shows whether organs get blood", "It shows blood group", "It measures pain", "It checks hearing"], "Falling urine means poor kidney blood flow.", "hypovolaemic", "urine shows whether organs"],
+["The commonest cause of cardiogenic shock is:", ["Heart attack", "Diarrhoea", "Bee sting", "Broken arm"], "The damaged muscle cannot pump.", "cardiogenic", "Heart attack (most common)"],
+["Why be careful with fluid in cardiogenic shock?", ["It can fill the lungs", "It slows healing of skin", "It lowers sugar", "It causes deafness"], "The weak pump cannot move the extra volume.", "cardiogenic", "extra fluid fills the lungs"],
+["In septic shock, antibiotics should ideally start within:", ["1 hour", "12 hours", "24 hours", "3 days"], "Early treatment saves lives.", "septic", "ideally within 1 hour"],
+["Which medicine usually raises pressure first in septic shock?", ["Noradrenaline", "Atropine", "Adenosine", "Warfarin"], "It tightens the widened vessels.", "septic", "Noradrenaline"],
+["Where is adrenaline given in anaphylaxis?", ["Muscle of the outer mid thigh", "Under the tongue", "Into the skin of the forearm", "By mouth"], "It is absorbed quickly there.", "anaphylaxis", "outer mid thigh"],
+["Neurogenic shock typically gives low pressure with:", ["A slow pulse", "A very fast pulse", "High fever", "Wheeze"], "The nerves that speed the heart are cut off.", "anaphylaxis", "Slow pulse"],
+["Tension pneumothorax with shock is treated:", ["At once, without waiting for an X-ray", "After a CT scan", "With antibiotics only", "Next day"], "Waiting can be fatal.", "obstructiveshock", "without waiting"],
+["Which sign do the obstructive causes of shock often share?", ["Full neck veins", "Flat neck veins", "Skin rash", "Yellow eyes"], "Blood cannot enter or leave the heart.", "obstructiveshock", "Full neck veins"],
+["How deep are adult chest compressions?", ["5 to 6 cm", "1 to 2 cm", "8 to 10 cm", "As shallow as possible"], "Too shallow moves little blood.", "arrest", "5 to 6 cm"],
+["How fast are chest compressions?", ["100 to 120 a minute", "60 a minute", "150 to 200 a minute", "40 a minute"], "This rate gives the best flow.", "arrest", "100 to 120"],
+["A collapsed person is only gasping. What do you do?", ["Call for help and start compressions", "Give them water", "Wait for normal breathing", "Sit them up and leave"], "Gasping is not normal breathing.", "arrest", "gasping is not breathing"]
+];
+const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
+let n,score,missed,order;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+// What this phone has seen: {question: {n: times answered, miss: true if last answer was wrong}}
+const KEY='oa-quiz-cvs',ROUND=20;
+let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function remember(q,ok){seen[q]={n:((seen[q]||{}).n||0)+1,miss:!ok};try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}
+// Never-seen first (newest first), then ones you got wrong, then the least practised
+const rank=r=>{const h=seen[r[0]];if(!h)return 0;return h.miss?2:2+h.n};
+function start(){order=shuffle(shuffle(Q).sort((a,b)=>rank(a)-rank(b)).slice(0,ROUND));n=score=0;missed=[];show()}
+function show(){
+  box.textContent='';bunny.src='bunny.webp';
+  if(n===order.length)return end();
+  const [q,opts,why,pg,find]=order[n];
+  say.textContent='You can do this.';
+  const bar=el('div','','bar'),fill=el('div');fill.style.width=(n/order.length*100)+'%';bar.appendChild(fill);
+  box.append(el('p','Question '+(n+1)+' of '+order.length),bar);
+  const h=el('h3',q);box.appendChild(h);
+  const buttons=shuffle(opts).map(o=>{const b=el('button',o);box.appendChild(b);return b});
+  buttons.forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===opts[0];remember(q,ok);
+    buttons.forEach(x=>{x.disabled=true;if(x.textContent===opts[0]){x.classList.add('right');x.textContent+=' ✓'}});
+    if(ok){score++;say.textContent='Well done!'}else{b.classList.add('wrong');b.textContent+=' ✗';missed.push(order[n]);say.textContent='Good try. Read why, then carry on.';bunny.src='bunny-black.webp'}
+    const c=el('div','','card');c.appendChild(el('p',why));
+    const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);a.target='_blank';c.appendChild(a);
+    const next=el('button',n+1===order.length?'See my score':'Continue');next.onclick=()=>{n++;show();scrollTo(0,0)};
+    box.append(c,next);next.scrollIntoView({block:'nearest'});
+  });
+}
+function end(){
+  say.textContent=score>=16?'Excellent work!':score>=10?'Nice effort. You are getting there.':'Every try shows you what to revise.';
+  box.appendChild(el('h2','You scored '+score+' of '+order.length));
+  if(missed.length){
+    box.appendChild(el('h3','Revise these'));
+    missed.forEach(([q,opts,why,pg,find])=>{const c=el('div','','card');c.style.marginBottom='10px';c.append(el('b',q),el('p','Answer: '+opts[0]+'. '+why));const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);c.appendChild(a);box.appendChild(c)});
+  }
+  const done=Q.filter(r=>seen[r[0]]).length;
+  box.appendChild(el('p','You have tried '+done+' of '+Q.length+' questions on this phone.'));
+  const again=el('button','Next round');again.onclick=start;box.appendChild(again);
+}
+start();
+</script>
+</body></html>
