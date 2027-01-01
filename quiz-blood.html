@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Blood and lymphatic quiz | OmnasiAtlas</title><link rel="stylesheet" href="style.css">
+<style>
+button{display:block;width:100%;text-align:left;font:inherit;color:#000;background:#f6f8e8;border:2px solid #000;border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer}
+button:disabled{cursor:default;color:#000}
+button.right{background:#9fd07a;font-weight:bold}
+button.wrong{background:#f2b8a8}
+.coach{display:flex;gap:12px;align-items:center}
+.coach img{width:80px;flex:none}
+.bar{height:10px;background:#f6f8e8;border-radius:10px;overflow:hidden}
+.bar div{height:100%;background:#3f5a1d}
+</style></head><body>
+<p><a href="index.html#test">← Test Yourself</a></p>
+<h1>Blood and lymphatic quiz</h1>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 75. Take your time.</p></div>
+<div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
+<script>
+// question, four options (the FIRST is the right one; they are shuffled on screen), why, page to revise, words to jump to
+const Q=[
+["What is the liquid part of blood called?", ["Plasma", "Serum albumin", "Lymph", "Bile"], "Plasma carries the cells, proteins and salts.", "blood", "yellow plasma"],
+["How long does a normal red cell live?", ["About 120 days", "About 12 days", "About 2 years", "About 24 hours"], "The spleen and liver then break it down.", "blood", "120 days"],
+["Which hormone tells the marrow to make red cells?", ["Erythropoietin", "Insulin", "Thyroxine", "Adrenaline"], "It comes from the kidneys.", "blood", "kidney hormone"],
+["Which clotting factors need vitamin K?", ["2, 7, 9 and 10", "1, 3, 5 and 8", "8 and 9 only", "11, 12 and 13"], "The liver needs vitamin K to finish them.", "blood", "2, 7, 9 and 10 need"],
+["Which group can give red cells to anyone?", ["O negative", "AB positive", "A positive", "B negative"], "O negative cells carry no A, B or D antigen.", "blood", "O only"],
+["Which antibody crosses the placenta?", ["IgG", "IgM", "IgA", "IgE"], "It protects the newborn.", "blood", "crosses the placenta"],
+["Where does lymph return to the blood?", ["Large veins near the collar bones", "The aorta", "The liver only", "The kidneys"], "Muscles and valves push it there.", "blood", "near the collar bones"],
+["Anaemia is best described as", ["A clue that needs a cause found", "A single disease with one cure", "A type of blood cancer", "A low white cell count"], "Blood is lost, not made, or broken down.", "anaemia", "not a final diagnosis"],
+["Large red cells suggest lack of", ["Vitamin B12 or folate", "Iron", "Vitamin K", "Calcium"], "Cells grow big but cannot divide properly.", "anaemia", "think folate or vitamin"],
+["Which test shows stored iron?", ["Ferritin", "Bilirubin", "Troponin", "Glucose"], "A low level confirms low stores.", "ironanaemia", "stored iron"],
+["Iron by mouth is better absorbed with", ["Fruit or juice", "Tea", "Milk", "Antacids"], "Vitamin C helps absorption.", "ironanaemia", "fruit or juice"],
+["Why continue iron after haemoglobin is normal?", ["To refill the stores", "To prevent malaria", "To lower platelets", "To stop black stool"], "About 3 more months.", "ironanaemia", "refill stores"],
+["Before giving folic acid, check", ["Vitamin B12", "Vitamin C", "Blood group", "Calcium"], "Folic acid can hide B12 lack while nerves are damaged.", "megaloblastic", "before giving folic acid"],
+["Which lack mainly damages nerves?", ["Vitamin B12", "Folate", "Iron", "Vitamin C"], "B12 protects the nerve covering.", "megaloblastic", "nerve covering"],
+["What makes the eyes yellow in haemolysis?", ["Bilirubin", "Ferritin", "Fibrin", "Glucose"], "Freed haemoglobin becomes bilirubin.", "haemolytic", "becomes bilirubin"],
+["Which can trigger breakdown in G6PD deficiency?", ["Primaquine", "Paracetamol", "Folic acid", "Saline"], "Also some sulfa medicines and fava beans.", "haemolytic", "primaquine"],
+["Pancytopenia means", ["All three blood counts are low", "Only red cells are low", "Only platelets are high", "Too much plasma"], "Red cells, white cells and platelets.", "aplastic", "pancytopenia"],
+["Why avoid muscle injections when platelets are very low?", ["They can bleed into the muscle", "They cause fever", "They lower iron", "They block lymph"], "Use other routes.", "aplastic", "no injections into muscle"],
+["Sickle cell disease is passed on when the child inherits", ["The changed gene from both parents", "It from the mother only", "It after malaria", "It from a transfusion"], "One gene only gives the trait.", "sicklecell", "from both parents"],
+["If both parents carry the trait, each pregnancy has what chance of disease?", ["1 in 4", "1 in 2", "1 in 10", "Every child"], "Autosomal recessive inheritance.", "sicklecell", "1 in 4 chance"],
+["Which medicine reduces sickle crises?", ["Hydroxyurea", "Ferrous sulfate", "Warfarin", "Insulin"], "It raises baby-type haemoglobin.", "sicklecell", "reduces crises"],
+["Swollen painful hands in a baby with sickle cell is called", ["Dactylitis", "Priapism", "Petechiae", "Elephantiasis"], "Often the first sign.", "sicklecell", "dactylitis"],
+["Why should iron not be given in thalassaemia unless lack is proven?", ["The body is often overloaded", "Iron causes sickling", "Iron lowers platelets", "Iron stops chelation working at all"], "Transfusions add iron.", "thalassaemia", "unless lack is proven"],
+["Medicine that removes extra iron is called", ["Chelation", "Venesection", "Dialysis", "Vaccination"], "Such as deferasirox.", "thalassaemia", "chelation"],
+["In polycythaemia vera, the haematocrit target is", ["Below 45 percent", "Below 70 percent", "Above 60 percent", "Below 10 percent"], "This lowers clot risk.", "polycythaemia", "below 45 percent"],
+["The main danger of thick blood is", ["Clots", "Low sugar", "Deafness", "Constipation"], "Slow flow clots easily.", "polycythaemia", "blood clot"],
+["Young immature cells that fill the marrow in acute leukaemia are", ["Blasts", "Platelets", "Macrophages", "Reticulocytes"], "They crowd out normal cells.", "acuteleukaemia", "blasts"],
+["The first phase of chemotherapy for acute leukaemia is", ["Induction", "Maintenance", "Consolidation", "Palliation"], "It aims to clear blasts.", "acuteleukaemia", "induction"],
+["Which medicine must never be given into the spine?", ["Vincristine", "Methotrexate", "Cytarabine", "Hydrocortisone"], "It is fatal by that route.", "acuteleukaemia", "into the spine"],
+["The Philadelphia chromosome is typical of", ["Chronic myeloid leukaemia", "Iron deficiency", "Haemophilia", "Hodgkin lymphoma"], "It is treated with imatinib.", "chronicleukaemia", "philadelphia chromosome"],
+["A key message with imatinib is", ["Take it every day even when well", "Stop when you feel better", "Take only with fever", "Double it after a missed week"], "Missed doses allow resistance.", "chronicleukaemia", "missed doses"],
+["In CRAB for myeloma, the R stands for", ["Renal damage", "Rash", "Reflexes", "Red cells high"], "Calcium, renal, anaemia, bone.", "myeloma", "renal (kidney)"],
+["New leg weakness in myeloma suggests", ["Spinal cord pressure", "Low sugar", "Iron overload", "A cold"], "It is an emergency.", "myeloma", "leg strength"],
+["Pin-point red spots that do not fade are", ["Petechiae", "Dactylitis", "Blasts", "Varicose veins"], "A sign of low platelets.", "thrombocytopenia", "pin-point red spots"],
+["Which painkiller should a patient with low platelets avoid?", ["Ibuprofen", "Paracetamol", "Neither of the two", "Only morphine"], "It affects platelet function.", "thrombocytopenia", "no aspirin or ibuprofen"],
+["Haemophilia B is a lack of", ["Factor 9", "Factor 8", "Factor 2", "Von Willebrand factor"], "Haemophilia A is factor 8.", "haemophilia", "Haemophilia BFactor 9"],
+["A typical bleed in severe haemophilia is into", ["Joints and muscles", "The hair", "The lens", "The nails"], "Repeated bleeds damage joints.", "haemophilia", "deep muscle bleeds"],
+["Which is given to all newborns to prevent bleeding?", ["Vitamin K", "Vitamin C", "Iron injection", "Aspirin"], "The liver needs it to make factors.", "haemophilia", "all newborns"],
+["Von Willebrand factor helps", ["Platelets stick to a torn vessel", "Red cells carry oxygen", "White cells eat germs", "Marrow make iron"], "It also carries factor 8.", "vonwillebrand", "glue that holds platelets"],
+["A common way von Willebrand disease shows in women is", ["Heavy periods", "Joint deformity", "Deafness", "Yellow eyes"], "Ask about periods.", "vonwillebrand", "heavy long periods"],
+["Disseminated intravascular coagulation is", ["A result of another severe problem", "An inherited disease", "A type of anaemia from diet", "Always caused by warfarin"], "Treat the trigger.", "dic", "never a disease on its own"],
+["In acute disseminated intravascular coagulation, fibrinogen is usually", ["Low", "Very high", "Unchanged always", "Not made by the liver"], "It is used up in clots.", "dic", "fibrinogenlow"],
+["Severe neutropenia is a count below", ["0.5 thousand million per litre", "5 thousand million per litre", "50 thousand million per litre", "150 thousand million per litre"], "Infection risk is high.", "neutropenia", "Below 0.5"],
+["In neutropenia, avoid", ["Rectal temperatures", "Hand washing", "Mouth care", "Cooked food"], "They can push germs into the blood.", "neutropenia", "no rectal temperatures"],
+["How long must the nurse stay with the patient at the start of a transfusion?", ["The first 15 minutes", "1 minute", "4 hours without observing others", "No need"], "Serious reactions often start early.", "transfusion", "first 15 minutes, then"],
+["One unit of blood should be finished within", ["4 hours", "12 hours", "24 hours", "30 minutes always"], "Longer raises infection risk.", "transfusion", "finish within 4 hours"],
+["The first action in a suspected transfusion reaction is", ["Stop the transfusion", "Speed it up", "Give iron", "Discard the bag"], "Then keep the line with saline.", "transfusionreaction", "1. Stop the transfusion"],
+["After a reaction, the bag and giving set should go to", ["The laboratory", "The sluice", "The patient's family", "The kitchen"], "They help find the cause.", "transfusionreaction", "to the laboratory"],
+["A painless rubbery node with night sweats suggests", ["Lymphoma", "A boil", "Mumps only", "Anaemia"], "It needs a biopsy.", "lymphadenitis", "rubbery, painless"],
+["Matted nodes that may discharge suggest", ["Tuberculosis", "Allergy", "Iron lack", "Leukaemia only"], "Very important in Kenya.", "lymphadenitis", "matted, slowly growing"],
+["Red streaks from a wound towards the armpit mean", ["Lymphangitis", "Varicose veins", "Petechiae", "Eczema"], "Germs are travelling in lymph vessels.", "lymphangitis", "red warm streaks"],
+["Why mark the edge of redness?", ["To see if it is spreading", "To numb the skin", "To guide a transfusion", "To count nodes"], "Write the time as well.", "lymphangitis", "mark the edge"],
+["Lymphatic filariasis is spread by", ["Mosquitoes", "Dirty cups", "Blood groups", "Cold air"], "Worms then damage lymph vessels.", "lymphoedema", "spread by mosquitoes"],
+["On an arm with lymphoedema, avoid", ["Needles and blood pressure cuffs", "Washing", "Movement", "Raising it"], "They can worsen swelling or cause infection.", "lymphoedema", "blood pressure cuff"],
+["The special cell of Hodgkin lymphoma is", ["Reed-Sternberg cell", "Sickle cell", "Platelet", "Goblet cell"], "It is seen on biopsy.", "hodgkin", "reed-sternberg"],
+["The B symptoms are", ["Fever, night sweats, weight loss", "Cough, rash, itching ears", "Pain, pallor, pulse", "Thirst, hunger, urine"], "They affect staging.", "hodgkin", "B symptoms"],
+["Which childhood lymphoma is linked with malaria areas?", ["Burkitt", "Follicular", "Hodgkin stage 1", "Myeloma"], "Often a jaw or belly swelling.", "nonhodgkin", "jaw or belly swelling"],
+["Before rituximab, test for", ["Hepatitis B", "Colour blindness", "Pregnancy only", "Filariasis"], "The virus can reactivate.", "nonhodgkin", "check hepatitis b"],
+["Left shoulder tip pain after a knock suggests", ["Splenic rupture", "Tonsillitis", "Anaemia", "Gout"], "Blood irritates the diaphragm.", "spleen", "shoulder tip pain"],
+["After splenectomy, a fever is", ["Urgent, see a clinician the same day", "Normal and safe", "A sign of iron lack", "Treated with rest only"], "Serious infection can spread fast.", "spleen", "any fever needs care"],
+["HIV mainly destroys", ["CD4 cells", "Red cells", "Platelets", "Liver cells only"], "These cells organise defence.", "hiv", "CD4 cells organise"],
+["Post-exposure medicine for HIV should start within", ["72 hours", "2 weeks", "6 months", "1 year"], "The sooner the better.", "hiv", "within 72 hours"],
+["The common first-line adult treatment is tenofovir, lamivudine and", ["Dolutegravir", "Doxorubicin", "Digoxin", "Dexamethasone"], "Often in one daily tablet.", "hiv", "lamivudine and dolutegravir"],
+["First-line medicine for uncomplicated malaria is", ["Artemether with lumefantrine", "Amoxicillin", "Hydroxyurea", "Prednisolone"], "Test first.", "malaria", "artemether-lumefantrine"],
+["Severe malaria is treated first with", ["Injectable artesunate", "Oral iron", "Rest alone", "Paracetamol alone"], "Then a full oral course.", "malaria", "injectable artesunate"],
+["Which is common and dangerous in severe malaria?", ["Low blood sugar", "High calcium", "Too much iron", "High platelets"], "Check sugar often.", "malaria", "low sugar is common"],
+["In glandular fever, contact sport is avoided because", ["The spleen may rupture", "Hair may fall", "Blood group changes", "Bones soften"], "For at least 3 to 4 weeks.", "mononucleosis", "contact sport"],
+["Which antibiotic can cause a rash in glandular fever?", ["Amoxicillin", "Benzylpenicillin only by mouth", "Doxycycline", "Gentamicin"], "Avoid unless needed for another proven infection.", "mononucleosis", "no amoxicillin"],
+["A child with sickle cell is suddenly pale with a big spleen. Think of", ["Splenic sequestration", "Priapism", "Gout", "Filariasis"], "Blood is trapped in the spleen. Urgent transfusion.", "sicklecrisis", "splenic sequestration"],
+["Deep breathing exercises in sickle crisis help prevent", ["Acute chest syndrome", "Iron overload", "Haemophilia", "Myeloma"], "Lungs stay open.", "sicklecrisis", "lowers chest syndrome"],
+["During a transfusion for severe anaemia, watch closely for", ["Fluid overload", "Low iron", "Hair loss", "Deafness"], "Check breathing, neck veins and crackles.", "severeanaemia", "neck veins and crackles"],
+["Neutropenic sepsis: antibiotics should be given within", ["1 hour", "12 hours", "2 days", "1 week"], "Cultures first, without delay.", "neutropenicsepsis", "within 1 hour"],
+["A person with haemophilia hits their head. First", ["Give factor replacement, then scan", "Scan first and wait", "Give aspirin", "Send home to sleep"], "Factor comes before tests.", "haemophiliableed", "immediately at a high dose"],
+["The most immediately dangerous change in tumour lysis is", ["High potassium", "Low iron", "High vitamin B12", "Low bilirubin"], "It disturbs the heart rhythm.", "tumourlysis", "dangerous heart rhythm"],
+["Rasburicase must not be given in", ["G6PD deficiency", "Iron deficiency", "Hay fever", "Flat feet"], "It causes haemolysis.", "tumourlysis", "G6PD deficiency (causes"]
+];
+const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
+let n,score,missed,order;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+// What this phone has seen: {question: {n: times answered, miss: true if last answer was wrong}}
+const KEY='oa-quiz-blood',ROUND=20;
+let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function remember(q,ok){seen[q]={n:((seen[q]||{}).n||0)+1,miss:!ok};try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}
+// Never-seen first (newest first), then ones you got wrong, then the least practised
+const rank=r=>{const h=seen[r[0]];if(!h)return 0;return h.miss?2:2+h.n};
+function start(){order=shuffle(shuffle(Q).sort((a,b)=>rank(a)-rank(b)).slice(0,ROUND));n=score=0;missed=[];show()}
+function show(){
+  box.textContent='';bunny.src='bunny.webp';
+  if(n===order.length)return end();
+  const [q,opts,why,pg,find]=order[n];
+  say.textContent='You can do this.';
+  const bar=el('div','','bar'),fill=el('div');fill.style.width=(n/order.length*100)+'%';bar.appendChild(fill);
+  box.append(el('p','Question '+(n+1)+' of '+order.length),bar);
+  const h=el('h3',q);box.appendChild(h);
+  const buttons=shuffle(opts).map(o=>{const b=el('button',o);box.appendChild(b);return b});
+  buttons.forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===opts[0];remember(q,ok);
+    buttons.forEach(x=>{x.disabled=true;if(x.textContent===opts[0]){x.classList.add('right');x.textContent+=' ✓'}});
+    if(ok){score++;say.textContent='Well done!'}else{b.classList.add('wrong');b.textContent+=' ✗';missed.push(order[n]);say.textContent='Good try. Read why, then carry on.';bunny.src='bunny-black.webp'}
+    const c=el('div','','card');c.appendChild(el('p',why));
+    const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);a.target='_blank';c.appendChild(a);
+    const next=el('button',n+1===order.length?'See my score':'Continue');next.onclick=()=>{n++;show();scrollTo(0,0)};
+    box.append(c,next);next.scrollIntoView({block:'nearest'});
+  });
+}
+function end(){
+  say.textContent=score>=16?'Excellent work!':score>=10?'Nice effort. You are getting there.':'Every try shows you what to revise.';
+  box.appendChild(el('h2','You scored '+score+' of '+order.length));
+  if(missed.length){
+    box.appendChild(el('h3','Revise these'));
+    missed.forEach(([q,opts,why,pg,find])=>{const c=el('div','','card');c.style.marginBottom='10px';c.append(el('b',q),el('p','Answer: '+opts[0]+'. '+why));const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);c.appendChild(a);box.appendChild(c)});
+  }
+  const done=Q.filter(r=>seen[r[0]]).length;
+  box.appendChild(el('p','You have tried '+done+' of '+Q.length+' questions on this phone.'));
+  const again=el('button','Next round');again.onclick=start;box.appendChild(again);
+}
+start();
+</script>
+</body></html>
