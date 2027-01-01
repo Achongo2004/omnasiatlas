@@ -21,7 +21,27 @@
   meaning.rows = 3;
   var save = make('button', btn + 'background:#3f5a1d;color:#fff', 'Save word');
   var list = make('div');
-  [close, make('h3', 'margin:4px 0 8px', 'My new words'), word, meaning, save, note, list].forEach(function (el) { panel.appendChild(el); });
+  var share = make('button', btn + 'background:#D5D8A8;margin:0 0 10px', 'Share or copy my list');
+  var hint = make('p', 'font-size:.85rem;color:#444;margin:0 0 8px', 'Saved on this phone or computer only. Share the list to keep a copy.');
+  var copyBox = make('textarea', field + ';display:none');
+  copyBox.rows = 6; copyBox.readOnly = true;
+  share.onclick = function () {
+    if (!words.length) { note.textContent = 'No words saved yet.'; return; }
+    var text = 'My new words (OmnasiAtlas)\n\n' + words.map(function (w) { return w.word + (w.meaning ? ': ' + w.meaning : ''); }).join('\n');
+    function byHand() { copyBox.value = text; copyBox.style.display = 'block'; copyBox.select(); note.textContent = 'Press and hold the text to copy it.'; }
+    if (navigator.share) navigator.share({ text: text }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { note.textContent = 'List copied.'; }, byHand);
+    else byHand();
+  };
+  // Used by the dictionary box (dict.js).
+  window.oaAddWord = function (w, m) {
+    try { words = JSON.parse(localStorage.getItem(key)) || words; } catch (e) {}
+    if (words.some(function (x) { return x.word.toLowerCase() === w.toLowerCase(); })) return 'Already saved ✓';
+    words.push({ id: String(Date.now()), word: w, meaning: m, from: document.title.split('|')[0].trim() });
+    var ok = store(); draw();
+    return ok ? 'Saved ✓' : 'Could not save';
+  };
+  [close, make('h3', 'margin:4px 0 8px', 'My new words'), hint, share, copyBox, word, meaning, save, note, list].forEach(function (el) { panel.appendChild(el); });
 
   function draw() {
     tab.textContent = '📝 New words' + (words.length ? ' (' + words.length + ')' : '');
@@ -61,4 +81,7 @@
   document.documentElement.appendChild(tab);
   document.documentElement.appendChild(panel);
   draw();
+  var dict = document.createElement('script');
+  dict.src = 'dict.js';
+  document.body.appendChild(dict);
 })();

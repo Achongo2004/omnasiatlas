@@ -1,0 +1,213 @@
+// OmnasiAtlas tap-for-meaning: our own glossary first, then a free online dictionary for any other word.
+(function () {
+  // "word, other forms": "meaning"
+  var G = {
+    'dyspnoea': 'Difficult or uncomfortable breathing; breathlessness.',
+    'orthopnoea': 'Breathlessness when lying flat, eased by sitting up.',
+    'tachypnoea': 'Abnormally fast breathing.',
+    'apnoea, apnoeas': 'A pause in breathing.',
+    'hypopnoea': 'Breathing that is too shallow or slow for a short spell.',
+    'wheeze, wheezing': 'A high whistling sound from narrowed small airways, mostly on breathing out.',
+    'stridor': 'A harsh, high-pitched noise from narrowing of the upper airway, usually on breathing in.',
+    'crackles': 'Short popping sounds heard with a stethoscope, from fluid or mucus or airways snapping open.',
+    'grunting': 'A short noise on breathing out; a child is trying to keep the air sacs open.',
+    'cyanosis': 'Bluish colour of lips, tongue or skin from low oxygen.',
+    'hypoxia': 'Too little oxygen reaching the body tissues.',
+    'hypoxaemia': 'Too little oxygen in the blood.',
+    'hypercapnia': 'Too much carbon dioxide in the blood.',
+    'haemoptysis': 'Coughing up blood from the airways or lungs.',
+    'epistaxis': 'Bleeding from the nose.',
+    'dysphagia': 'Difficulty swallowing.',
+    'dysphonia': 'A changed or hoarse voice.',
+    'hoarseness': 'A rough, weak or changed voice.',
+    'trismus': 'Difficulty opening the mouth because the jaw muscles are tight.',
+    'purulent': 'Containing pus.',
+    'sputum': 'Mucus coughed up from the lungs and airways.',
+    'mucosa': 'The moist lining of the nose, mouth, airways and gut.',
+    'cilia': 'Tiny hairs on cells that sweep mucus out of the airways.',
+    'alveoli, alveolus': 'Tiny air sacs in the lungs where oxygen and carbon dioxide are exchanged.',
+    'bronchioles': 'The smallest airways, leading to the air sacs.',
+    'bronchi, bronchus': 'The large airways that branch from the windpipe into the lungs.',
+    'trachea': 'The windpipe.',
+    'larynx': 'The voice box.',
+    'pharynx': 'The throat, behind the nose and mouth.',
+    'epiglottis': 'A leaf-shaped flap that covers the voice box during swallowing.',
+    'pleura': 'The two thin layers around the lungs and lining the chest wall.',
+    'septum': 'A dividing wall; in the nose it separates the two nostrils.',
+    'conchae, turbinates': 'Curled ridges inside the nose that warm and moisten air.',
+    'oedema': 'Swelling from extra fluid in the tissues.',
+    'inflammation': 'The body’s response to injury or infection: redness, heat, swelling, pain.',
+    'exudate': 'Protein-rich fluid that leaks out of inflamed tissue.',
+    'transudate': 'Thin, low-protein fluid pushed out of vessels by pressure changes.',
+    'effusion': 'Fluid collected in a body space, such as around the lung.',
+    'empyema': 'Pus collected in the space around the lung.',
+    'atelectasis': 'Collapse of part of a lung.',
+    'consolidation': 'Lung tissue filled with fluid or pus instead of air.',
+    'fibrosis': 'Scarring that makes tissue stiff.',
+    'vasoconstriction': 'Narrowing of blood vessels.',
+    'vasodilation': 'Widening of blood vessels.',
+    'bronchodilator, bronchodilators': 'A medicine that widens the airways.',
+    'bronchoconstriction, bronchospasm': 'Tightening of airway muscles that narrows the airway.',
+    'corticosteroid, corticosteroids': 'A medicine that reduces inflammation.',
+    'antitoxin': 'Antibodies that neutralise a poison made by germs.',
+    'prophylaxis': 'Treatment given to prevent a disease.',
+    'contraindications, contraindication': 'Reasons why a medicine or procedure should not be used.',
+    'anaphylaxis': 'A sudden, severe, life-threatening allergic reaction.',
+    'intubation': 'Placing a tube into the windpipe to keep the airway open.',
+    'tracheostomy': 'An opening made in the front of the neck into the windpipe.',
+    'thoracentesis': 'Removing fluid from around the lung with a needle.',
+    'spirometry': 'A breathing test that measures how much and how fast air is blown out.',
+    'auscultation': 'Listening to the body with a stethoscope.',
+    'endoscopy': 'Looking inside the body with a thin camera.',
+    'laryngoscopy': 'Looking at the voice box.',
+    'bronchoscopy': 'Looking inside the airways with a thin camera.',
+    'aspiration': 'Food, fluid or blood going into the airway; also drawing fluid out with a needle.',
+    'sepsis': 'A dangerous body-wide response to infection that damages organs.',
+    'hypovolaemia, hypovolaemic': 'Low blood volume.',
+    'tachycardia': 'A fast heart rate.',
+    'hypotension': 'Low blood pressure.',
+    'myocarditis': 'Inflammation of the heart muscle.',
+    'immunocompromised': 'Having a weakened immune system.',
+    'aetiology': 'The cause of a disease.',
+    'pathophysiology': 'How a disease changes the way the body works.',
+    'differential diagnosis': 'Other conditions that can look similar and must be ruled out.',
+    'notifiable': 'Must by law be reported to public health.'
+  };
+  var terms = {};
+  Object.keys(G).forEach(function (k) {
+    k.split(', ').forEach(function (w) { terms[w] = G[k]; });
+  });
+
+  function make(tag, css, text) {
+    var el = document.createElement(tag);
+    if (css) el.style.cssText = css;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  // Dotted underline on the first use of each glossary word on the page.
+  var words = Object.keys(terms).sort(function (a, b) { return b.length - a.length; });
+  var re = new RegExp('\\b(' + words.join('|') + ')\\b', 'i');
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, list = [], used = {};
+  while ((n = walker.nextNode()))
+    if (!n.parentElement.closest('script,style,svg,a,button,h1,h2,h3,h4,#oa-bar')) list.push(n);
+  list.forEach(function (node) {
+    var at = 0;
+    while (node) {
+      var m = re.exec(node.data.slice(at));
+      if (!m) return;
+      var meaning = terms[m[1].toLowerCase()];
+      if (used[meaning]) { at += m.index + m[1].length; continue; }
+      used[meaning] = true;
+      var hit = node.splitText(at + m.index);
+      var rest = hit.splitText(m[1].length);
+      var span = make('span', 'border-bottom:2px dotted #3f5a1d;cursor:pointer');
+      span.className = 'oa-term';
+      hit.parentNode.insertBefore(span, hit);
+      span.appendChild(hit);
+      node = rest; at = 0;
+    }
+  });
+
+  var btn = 'border:0;border-radius:20px;padding:10px 14px;font-size:.95rem;';
+  var box = make('div', 'position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow-y:auto;box-sizing:border-box;padding:16px;background:#f4f5e2;color:#000;box-shadow:0 -4px 12px rgba(0,0,0,.3);display:none;z-index:102;font-family:Arial,sans-serif;line-height:1.5;overflow-wrap:break-word');
+  box.id = 'oa-dict';
+  var title = make('h3', 'margin:0 0 6px'), body = make('div'), source = make('small', 'display:block;color:#555;margin:6px 0');
+  var save = make('button', btn + 'background:#3f5a1d;color:#fff;margin-right:8px', 'Save word');
+  var close = make('button', btn + 'background:#D5D8A8;margin-right:8px', 'Close');
+  var web = make('a', 'display:inline-block;padding:10px 0;color:#000', 'Search the web');
+  web.target = '_blank'; web.rel = 'noopener';
+  [title, body, source, save, close, web].forEach(function (el) { box.appendChild(el); });
+  document.documentElement.appendChild(box);
+
+  var current = { word: '', meaning: '' }, ticket = 0;
+  close.onclick = function () { box.style.display = 'none'; ticket++; };
+  save.onclick = function () {
+    save.textContent = window.oaAddWord ? window.oaAddWord(current.word, current.meaning) : 'Could not save';
+  };
+  function show(meaning, from) {
+    current.meaning = meaning;
+    body.textContent = meaning;
+    body.style.whiteSpace = 'pre-line';
+    source.textContent = from;
+  }
+
+  function clean(html) { return new DOMParser().parseFromString(html, 'text/html').body.textContent.replace(/\s+/g, ' ').trim(); }
+  function get(url) {
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 8000);
+    return fetch(url, { signal: stop.signal }).then(function (r) {
+      clearTimeout(t);
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+  function wiktionary(w) {
+    return get('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(w.replace(/ /g, '_'))).then(function (d) {
+      var out = [];
+      (d.en || []).forEach(function (p) {
+        (p.definitions || []).forEach(function (x) {
+          var t = clean(x.definition || '');
+          if (t && out.length < 3) out.push(p.partOfSpeech.toLowerCase() + ': ' + t);
+        });
+      });
+      if (!out.length) throw new Error('none');
+      return { text: out.join('\n'), from: 'From Wiktionary (CC BY-SA)' };
+    });
+  }
+  function freeDictionary(w) {
+    return get('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w)).then(function (d) {
+      var out = [];
+      d[0].meanings.forEach(function (m) {
+        if (out.length < 3) out.push(m.partOfSpeech + ': ' + m.definitions[0].definition);
+      });
+      if (!out.length) throw new Error('none');
+      return { text: out.join('\n'), from: 'From Free Dictionary API' };
+    });
+  }
+
+  function lookup(raw) {
+    var word = raw.trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '').toLowerCase();
+    if (!word) return;
+    var mine = ++ticket;
+    current = { word: word, meaning: '' };
+    title.textContent = word;
+    save.textContent = 'Save word';
+    web.href = 'https://www.google.com/search?q=' + encodeURIComponent(word + ' medical meaning');
+    box.style.display = 'block';
+    if (terms.hasOwnProperty(word)) return show(terms[word], 'From the OmnasiAtlas glossary');
+    show('Looking it up…', '');
+    current.meaning = '';
+    wiktionary(word).catch(function () { return freeDictionary(word); }).then(function (r) {
+      if (mine === ticket) show(r.text, r.from + '. General dictionary: check medical words against your notes.');
+    }).catch(function () {
+      if (mine !== ticket) return;
+      show('No meaning found. Check your data connection, or use "Search the web". You can still save the word.', '');
+      current.meaning = '';
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.oa-term');
+    if (t && getSelection().isCollapsed) lookup(t.textContent);
+  });
+
+  // "Meaning" button in the highlight bar, for any selected word or short phrase.
+  var bar = document.getElementById('oa-bar');
+  if (bar) {
+    var picked = '';
+    var ask = make('button', 'border:0;border-radius:20px;height:36px;padding:0 12px;background:#fff;color:#000', '📖 Meaning');
+    ask.onpointerdown = function (e) { e.preventDefault(); picked = String(getSelection()).trim(); };
+    ask.onclick = function () {
+      var w = picked || String(getSelection()).trim();
+      picked = '';
+      getSelection().removeAllRanges();
+      bar.style.display = 'none';
+      lookup(w);
+    };
+    bar.appendChild(ask);
+    document.addEventListener('selectionchange', function () {
+      var s = String(getSelection()).trim();
+      ask.style.display = s && s.length <= 40 && s.split(/\s+/).length <= 3 ? '' : 'none';
+    });
+  }
+})();
