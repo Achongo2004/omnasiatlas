@@ -8,7 +8,9 @@
   }
   var btn = 'border:0;border-radius:20px;padding:10px 14px;font-size:.95rem;';
   var field = 'display:block;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px;font-size:1rem;border:1px solid #777;border-radius:8px';
-  var tab = make('button', btn + 'position:fixed;right:0;top:66%;border-radius:20px 0 0 20px;background:#3f5a1d;color:#fff;z-index:98', '❓ Ask AI');
+  var tab = make('button', btn + 'position:fixed;right:6px;top:calc(55% + 54px);width:44px;height:44px;padding:0;border-radius:50%;font-size:1.15rem;opacity:.85;color:#fff;z-index:98;background:#3f5a1d', '❓');
+  tab.setAttribute('aria-label', 'Ask AI');
+  tab.title = 'Ask AI';
   var panel = make('div', 'position:fixed;top:0;right:0;bottom:0;width:min(320px,88vw);box-sizing:border-box;padding:16px;overflow-y:auto;background:#f4f5e2;color:#000;box-shadow:-4px 0 12px rgba(0,0,0,.3);display:none;z-index:101;font-family:Arial,sans-serif;line-height:1.5');
   panel.id = 'oa-ask';
   var close = make('button', btn + 'float:right;background:#D5D8A8', 'Close');

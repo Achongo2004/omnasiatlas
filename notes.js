@@ -10,7 +10,7 @@
     return el;
   }
   var btn = 'border:0;border-radius:20px;padding:10px 14px;font-size:.95rem;';
-  var tab = make('button', btn + 'position:fixed;right:0;top:55%;border-radius:20px 0 0 20px;background:#222;color:#fff;z-index:98');
+  var tab = make('button', btn + 'position:fixed;right:6px;top:55%;width:44px;height:44px;padding:0;border-radius:50%;font-size:1.15rem;opacity:.85;color:#fff;z-index:98;background:#222');
   var panel = make('div', 'position:fixed;top:0;right:0;bottom:0;width:min(320px,88vw);box-sizing:border-box;padding:16px;overflow-y:auto;background:#f4f5e2;color:#000;box-shadow:-4px 0 12px rgba(0,0,0,.3);display:none;z-index:100;font-family:Arial,sans-serif;line-height:1.5');
   panel.id = 'oa-notes';
   var close = make('button', btn + 'float:right;background:#D5D8A8', 'Close');
@@ -44,7 +44,10 @@
   [close, make('h3', 'margin:4px 0 8px', 'My new words'), hint, share, copyBox, word, meaning, save, note, list].forEach(function (el) { panel.appendChild(el); });
 
   function draw() {
-    tab.textContent = '📝 New words' + (words.length ? ' (' + words.length + ')' : '');
+    tab.textContent = '📝';
+    tab.setAttribute('aria-label', 'New words (' + words.length + ')');
+    tab.title = 'New words';
+    if (words.length) tab.appendChild(make('span', 'position:absolute;top:-4px;right:-2px;background:#D5D8A8;color:#000;border-radius:10px;padding:0 5px;font-size:.7rem', String(words.length)));
     list.textContent = '';
     words.slice().reverse().forEach(function (w) {
       var box = make('div', 'border-top:1px solid #999;padding:8px 0;overflow-wrap:break-word');
