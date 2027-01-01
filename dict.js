@@ -185,6 +185,26 @@
     'exchange transfusion': 'Taking out some of the patient\'s blood and replacing it with donor blood.',
     'allopurinol': 'A medicine that lowers uric acid.',
     'blood film': 'A drop of blood spread thin and looked at under a microscope.',
+    'diabetic ketoacidosis': 'A dangerous complication of diabetes. Without insulin the body cannot use sugar, so it breaks down fat and makes acids called ketones. The blood turns acid and the person breathes deeply and fast to blow off carbon dioxide. Also: thirst, much urine, vomiting, fruity breath, drowsiness. Needs urgent fluids and insulin.',
+    'diabetes': 'Blood sugar stays high because the body makes too little insulin or does not respond to it.',
+    'sinusitis': 'Swelling and often infection of the air spaces around the nose. Blocked drainage causes face pain, blocked nose and discharge.',
+    'pneumothorax': 'Air between the lung and chest wall, so the lung collapses. Sudden chest pain and breathlessness.',
+    'pneumonia, pneumonias': 'Infection of the lung. Air sacs fill with fluid and pus, causing fever, cough and fast breathing.',
+    'aspiration pneumonia': 'Lung infection after food, drink or vomit goes down the airway.',
+    'asthma': 'A long-term disease in which the airways swell and tighten at times, causing wheeze, cough and breathlessness.',
+    'COPD': 'Chronic obstructive pulmonary disease: long-term, mostly permanent narrowing and damage of the airways and air sacs, usually from smoking or smoke.',
+    'pulmonary oedema': 'Fluid filling the air sacs, often because the heart is failing. Causes breathlessness and frothy sputum.',
+    'pleural effusion': 'Extra fluid between the lung and chest wall, which squashes the lung.',
+    'tuberculosis, TB': 'An infection by a slow-growing germ, mainly of the lungs: long cough, fever, night sweats and weight loss.',
+    'stroke': 'Part of the brain loses its blood supply or bleeds into it, causing sudden weakness or speech problems.',
+    'heart failure': 'The heart cannot pump enough for the body, so fluid collects in the lungs or legs.',
+    'pulmonary embolism': 'A clot that blocks an artery in the lung, causing sudden breathlessness and chest pain.',
+    'meningitis': 'Infection and swelling of the coverings of the brain and spinal cord.',
+    'hypertension': 'Blood pressure that stays too high.',
+    'acidosis': 'The blood is more acid than normal.',
+    'alkalosis': 'The blood is less acid than normal.',
+    'bradypnoea': 'Abnormally slow breathing.',
+    'bronchopulmonary, bronchopulmonary segment, bronchopulmonary segments': 'Bronchopulmonary means to do with the bronchi and lungs. A bronchopulmonary segment is a wedge of lung with its own bronchus and artery (about 10 on the right and 8 to 10 on the left), so a surgeon can remove one without disturbing the others.',
     'aetiology': 'The cause of a disease.',
     'pathophysiology': 'How a disease changes the way the body works.',
     'differential diagnosis': 'Other conditions that can look similar and must be ruled out.',
@@ -192,7 +212,7 @@
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {
-    k.split(', ').forEach(function (w) { terms[w] = G[k]; });
+    k.split(', ').forEach(function (w) { terms[w.toLowerCase()] = G[k]; });
   });
 
   function make(tag, css, text) {
