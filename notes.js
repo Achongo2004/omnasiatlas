@@ -88,3 +88,9 @@
   dict.src = 'dict.js';
   document.body.appendChild(dict);
 })();
+// Also load the Flag box and the Listen button on every lesson page.
+['flag.js', 'listen.js'].forEach(function (src) {
+  var s = document.createElement('script');
+  s.src = src;
+  document.body.appendChild(s);
+});
