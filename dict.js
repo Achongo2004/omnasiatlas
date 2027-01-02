@@ -477,7 +477,19 @@
     "reynolds pentad": "The Charcot triad plus confusion and low blood pressure.",
     "kasai operation": "Surgery joining a loop of bowel to the liver so a baby's bile can drain.",
     "capillary refill": "Press the skin until pale, let go, and time how fast the colour returns.",
-    "murphy sign": "Pain that stops a breath in when pressing under the right ribs."
+    "murphy sign": "Pain that stops a breath in when pressing under the right ribs.",
+    "enamel": "The hard outer coat of a tooth.",
+    "dentine": "The softer layer of a tooth under the enamel.",
+    "barrett oesophagus": "A change in the oesophagus lining after long reflux, which raises cancer risk.",
+    "mediastinum": "The space in the middle of the chest between the lungs.",
+    "urease": "An enzyme that splits urea and makes ammonia, which protects Helicobacter from acid.",
+    "atrophy": "Wasting away or thinning of a tissue.",
+    "trophozoites": "The active feeding form of a parasite.",
+    "tissue transglutaminase": "A gut enzyme; antibodies against it are a blood test for coeliac disease.",
+    "refeeding syndrome": "Dangerous shifts of salts in the blood when a starved person is fed too fast.",
+    "enterocolitis": "Serious inflammation of the small and large bowel.",
+    "yolk sac": "A small sac that feeds the embryo very early in pregnancy.",
+    "dihydrotestosterone": "A strong form of male hormone that makes the prostate grow."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

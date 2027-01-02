@@ -1,6 +1,22 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"enamel":"The hard outer coat of a tooth.",
+"dentine":"The softer layer of a tooth under the enamel.",
+"barrett oesophagus":"A change in the oesophagus lining after long reflux, which raises cancer risk.",
+"mediastinum":"The space in the middle of the chest between the lungs.",
+"fistulas":"An abnormal tunnel joining two places that should not be joined.",
+"urease":"An enzyme that splits urea and makes ammonia, which protects Helicobacter from acid.",
+"atrophy":"Wasting away or thinning of a tissue.",
+"alkalosis":"Blood that is too alkaline.",
+"trophozoites":"The active feeding form of a parasite.",
+"tissue transglutaminase":"A gut enzyme; antibodies against it are a blood test for coeliac disease.",
+"refeeding syndrome":"Dangerous shifts of salts in the blood when a starved person is fed too fast.",
+"enterocolitis":"Serious inflammation of the small and large bowel.",
+"yolk sac":"A small sac that feeds the embryo very early in pregnancy.",
+"nephrons":"One of the tiny filtering units of the kidney.",
+"glomeruli":"The tiny knot of blood vessels in the kidney where blood is filtered.",
+"dihydrotestosterone":"A strong form of male hormone that makes the prostate grow.",
 "stellate cells":"Resting cells in the liver that, when injured again and again, make scar.",
 "collagen":"The tough protein that scar is made of.",
 "nodules":"Small round lumps of regrowing cells.",
