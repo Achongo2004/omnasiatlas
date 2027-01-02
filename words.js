@@ -87,7 +87,31 @@ const W={
 "lymphoedema":"Swelling from poor lymph drainage.",
 "fibrinogen":"A protein that becomes the threads of a clot.",
 "splenectomy":"Removal of the spleen.",
-"tumour lysis":"Many cancer cells breaking down at once."
+"tumour lysis":"Many cancer cells breaking down at once.",
+"portal vein":"The vein that carries blood from the gut to the liver.",
+"amylase":"An enzyme that digests starch.",
+"lipase":"An enzyme that digests fat.",
+"pepsin":"A stomach enzyme that starts protein digestion.",
+"intrinsic factor":"A stomach substance needed to absorb vitamin B12.",
+"duodenum":"The first part of the small intestine.",
+"ileum":"The last part of the small intestine.",
+"peritoneum":"The thin lining of the abdominal cavity.",
+"villi":"Tiny finger-like folds that absorb food.",
+"dysphagia":"Difficulty swallowing.",
+"melaena":"Black tarry stool from digested blood.",
+"haematemesis":"Vomiting blood.",
+"jaundice":"Yellow eyes or skin from too much bilirubin.",
+"ascites":"Fluid collected in the abdomen.",
+"leukoplakia":"A white patch in the mouth that does not wipe off and needs checking.",
+"prostaglandins":"Body chemicals that, among other jobs, protect the stomach lining.",
+"polyp":"A small growth from a lining.",
+"stoma":"An opening made on the abdomen for stool or urine to leave.",
+"ammonia":"A waste from protein that a healthy liver removes.",
+"albumin":"A blood protein that holds water in the vessels.",
+"strangulated":"Trapped so tightly that the blood supply is cut off.",
+"perforation":"A hole through the wall of an organ.",
+"paracetamol":"A common medicine for pain and fever.",
+"guarding":"Tummy muscles tightening to protect a sore area."
 };
 const L={};Object.keys(W).forEach(k=>L[k.toLowerCase()]=W[k]);
 const RX=new RegExp('\\b('+Object.keys(W).sort((a,b)=>b.length-a.length).join('|')+')\\b','i');

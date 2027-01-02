@@ -208,7 +208,28 @@
     'aetiology': 'The cause of a disease.',
     'pathophysiology': 'How a disease changes the way the body works.',
     'differential diagnosis': 'Other conditions that can look similar and must be ruled out.',
-    'notifiable': 'Must by law be reported to public health.'
+    'notifiable': 'Must by law be reported to public health.',
+    'portal vein': 'The vein that carries blood from the gut to the liver.',
+    'amylase': 'An enzyme that digests starch.',
+    'lipase': 'An enzyme that digests fat.',
+    'pepsin': 'A stomach enzyme that starts protein digestion.',
+    'intrinsic factor': 'A stomach substance needed to absorb vitamin B12.',
+    'duodenum': 'The first part of the small intestine.',
+    'ileum': 'The last part of the small intestine.',
+    'peritoneum': 'The thin lining of the abdominal cavity.',
+    'villi': 'Tiny finger-like folds that absorb food.',
+    'melaena': 'Black tarry stool from digested blood.',
+    'haematemesis': 'Vomiting blood.',
+    'leukoplakia': 'A white patch in the mouth that does not wipe off and needs checking.',
+    'prostaglandins': 'Body chemicals that, among other jobs, protect the stomach lining.',
+    'polyp': 'A small growth from a lining.',
+    'stoma': 'An opening made on the abdomen for stool or urine to leave.',
+    'ammonia': 'A waste from protein that a healthy liver removes.',
+    'albumin': 'A blood protein that holds water in the vessels.',
+    'strangulated': 'Trapped so tightly that the blood supply is cut off.',
+    'perforation': 'A hole through the wall of an organ.',
+    'paracetamol': 'A common medicine for pain and fever.',
+    'guarding': 'Tummy muscles tightening to protect a sore area.'
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

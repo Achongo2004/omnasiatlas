@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Digestive quiz | OmnasiAtlas</title><link rel="stylesheet" href="style.css">
+<style>
+button{display:block;width:100%;text-align:left;font:inherit;color:#000;background:#f6f8e8;border:2px solid #000;border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer}
+button:disabled{cursor:default;color:#000}
+button.right{background:#9fd07a;font-weight:bold}
+button.wrong{background:#f2b8a8}
+.coach{display:flex;gap:12px;align-items:center}
+.coach img{width:80px;flex:none}
+.bar{height:10px;background:#f6f8e8;border-radius:10px;overflow:hidden}
+.bar div{height:100%;background:#3f5a1d}
+</style></head><body>
+<p><a href="index.html#test">← Test Yourself</a></p>
+<h1>Digestive quiz</h1>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 75. Take your time.</p></div>
+<p>Tap a dotted word to see what it means.</p>
+<div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
+<script src="words.js"></script>
+<script>
+// question, four options (the FIRST is the right one; they are shuffled on screen), why, page to revise, words to jump to
+const Q=[
+["Where does most digestion and absorption happen?", ["Small intestine", "Stomach", "Large intestine", "Oesophagus"], "Step 1: enzymes from the pancreas and bile arrive in the duodenum. Step 2: villi and microvilli give a huge surface. So food is broken down and taken in there. Tip: the large intestine mainly takes water.", "digestive", "huge surface"],
+["Which enzyme in saliva starts starch digestion?", ["Amylase", "Lipase", "Pepsin", "Trypsin"], "Amylase cuts long starch chains while you chew. Pepsin works on protein in the stomach and lipase on fat. Tip: amyl means starch.", "digestive", "amylase"],
+["Why does the stomach not usually digest itself?", ["Mucus and bicarbonate protect the wall", "It makes no acid", "Bile coats it", "Pepsin is switched off by water"], "The lining makes a thick alkaline layer that keeps acid away from cells. Pepsin is also made in a resting form. When the layer is damaged, ulcers form.", "digestive", "protect the wall"],
+["Intrinsic factor is needed to absorb", ["Vitamin B12", "Vitamin C", "Iron", "Calcium"], "Intrinsic factor made in the stomach carries vitamin B12 to the end of the ileum. Without the stomach it cannot be absorbed, so injections are needed.", "digestive", "intrinsic factor"],
+["What does bile do?", ["Breaks fat into tiny droplets", "Digests protein", "Kills all bacteria", "Makes insulin"], "Bile is not an enzyme. It splits large fat drops into small ones so lipase has more surface to work on.", "digestive", "tiny droplets"],
+["Where does blood from the gut go first?", ["The liver through the portal vein", "The heart directly", "The kidneys", "The lungs"], "The portal vein takes absorbed food to the liver to be processed and cleaned. A scarred liver blocks this road and pressure backs up.", "digestive", "portal vein"],
+["Why listen to the abdomen before pressing it?", ["Pressing can change the bowel sounds", "Pressing is not needed", "Sounds are louder after pain", "It saves time"], "Handling stirs the gut and changes what you hear. Order: look, listen, tap, feel. Feel the painful area last.", "digestive", "listen before touching"],
+["Black, tarry stool usually means", ["Bleeding high in the gut", "Eating too little", "Piles", "Too much water"], "Blood turns black as it is digested on the way down. Bright red blood usually comes from lower down. Iron tablets also darken stool, so ask.", "digestive", "blood has been digested"],
+["White mouth patches that wipe off and leave red areas suggest", ["Oral thrush", "Leukoplakia", "Mouth cancer", "Dental decay"], "Thrush is yeast sitting on the surface, so it wipes off. Leukoplakia does not wipe off and needs checking.", "oralthrush", "thrush wipes off"],
+["Why is reflux worse when lying flat?", ["Gravity no longer holds acid down", "The stomach makes no mucus", "The liver stops", "Saliva increases"], "Upright, gravity keeps stomach contents below. Flat, a weak ring of muscle lets acid flow up. Raising the head of the bed helps.", "gord", "gravity no longer"],
+["Which is an alarm sign in reflux?", ["Food sticking on swallowing", "Sour taste after a big meal", "Heartburn at night", "Belching"], "Food sticking suggests narrowing or cancer and needs a camera test. Heartburn alone is common.", "gord", "difficulty swallowing"],
+["Anti-inflammatory painkillers cause gastritis by", ["Blocking the signals that protect the lining", "Adding germs", "Stopping swallowing", "Lowering blood sugar"], "Prostaglandins keep mucus and blood flow up. Blocking them weakens the shield. Paracetamol is safer for the stomach.", "gastritis", "prostaglandins"],
+["Which germ causes most duodenal ulcers?", ["Helicobacter pylori", "Vibrio cholerae", "Salmonella Typhi", "Candida"], "Helicobacter pylori lives in the mucus, inflames the wall and weakens its defence. Killing it stops ulcers returning.", "pepticulcer", "helicobacter pylori (most"],
+["Duodenal ulcer pain is typically", ["Worse when hungry and at night", "Worse only after exercise", "In the left shoulder", "Only on swallowing"], "With no food to buffer it, acid irritates the ulcer. Gastric ulcer pain tends to be worse with food.", "pepticulcer", "when hungry"],
+["Eradication therapy for Helicobacter pylori in Kenya lasts", ["14 days", "1 day", "3 days", "2 months"], "Two antibiotics plus an acid reducer for 14 days. Stopping early leaves resistant germs.", "pepticulcer", "triple therapy for 14"],
+["A person with an ulcer has sudden severe pain and a rigid abdomen. Suspect", ["Perforation", "Constipation", "Reflux", "Piles"], "Stomach contents leak through the hole and inflame the peritoneum, so the muscles tighten. Give nothing by mouth and call the surgeon.", "pepticulcer", "leak and inflame"],
+["In oesophageal cancer, difficulty swallowing usually", ["Starts with solids, then liquids", "Starts with liquids only", "Comes and goes with stress", "Affects only saliva at first"], "The tube narrows gradually, so large lumps stick first. Any steadily worsening difficulty needs a camera test at once.", "oesophagealcancer", "solids first"],
+["After total removal of the stomach a patient needs lifelong", ["Vitamin B12 injections", "Vitamin K tablets", "Insulin", "Potassium"], "No stomach means no intrinsic factor, so vitamin B12 cannot be absorbed by mouth in the usual way.", "stomachcancer", "intrinsic factor"],
+["Why does oral rehydration solution contain glucose?", ["It helps sodium and water to be absorbed", "It kills germs", "It stops vomiting", "It slows the heart"], "Glucose and sodium cross the gut wall together and water follows. This works even during diarrhoea.", "diarrhoea", "glucose carries sodium"],
+["Zinc for a child aged over 6 months with diarrhoea is", ["20 mg daily for 10 to 14 days", "200 mg once", "5 mg for 1 day", "No zinc at all"], "Zinc helps the lining heal and shortens the illness. Under 6 months the dose is 10 mg.", "diarrhoea", "20 mg daily"],
+["Antibiotics in acute diarrhoea are for", ["Dysentery or suspected severe cholera", "Every watery stool", "Mild viral diarrhoea", "Anyone who asks"], "Most diarrhoea is viral and stops by itself. Unneeded antibiotics cause harm and resistance.", "diarrhoea", "only for dysentery"],
+["Cholera causes huge watery stools because its toxin", ["Makes the lining pump salt into the gut", "Destroys the liver", "Blocks the bile duct", "Stops the heart"], "Salt is secreted and water follows it. The wall is not badly damaged, so quick fluid replacement saves lives.", "cholera", "pump salt"],
+["The first priority in severe cholera is", ["Rapid fluid into a vein", "An antibiotic", "A stool culture", "A blood film"], "Death is from dehydration. Give Ringer's lactate fast, then the antibiotic when the patient can swallow.", "cholera", "fluid comes first"],
+["The current adult antibiotic dose for cholera is doxycycline", ["300 mg once", "100 mg once a week", "1 g daily for 10 days", "50 mg once"], "A single 300 mg dose works well. The Kenya guideline prints a longer course, so check the outbreak protocol.", "cholera", "300 mg once"],
+["Bloody stool with high fever and straining suggests", ["Shigella dysentery", "Cholera", "Constipation", "Reflux"], "Shigella invades the colon wall, causing blood, mucus and fever. Cholera is watery without blood.", "dysentery", "high fever"],
+["Amoebae can spread from the colon to form an abscess in the", ["Liver", "Lung only", "Kidney", "Spleen"], "They travel up the portal vein to the liver, causing fever and right upper pain.", "dysentery", "portal vein"],
+["A patient on metronidazole must avoid", ["Alcohol", "Water", "Bread", "Fruit"], "Alcohol with metronidazole can cause flushing, vomiting and a fast pulse.", "dysentery", "warn against alcohol"],
+["The best early test for typhoid is", ["Blood culture", "Widal test", "Urine test", "Chest X-ray"], "Early in the illness the germ is in the blood. Take it before antibiotics. Widal can be positive without present typhoid.", "typhoid", "best test"],
+["Sudden severe abdominal pain in week three of typhoid suggests", ["Perforation of the bowel", "Hunger", "Reflux", "Worms"], "Lymph patches in the ileum ulcerate and can burst. This is a surgical emergency.", "typhoid", "perforation"],
+["Which worm enters through bare feet and causes anaemia?", ["Hookworm", "Pinworm", "Tapeworm", "Whipworm"], "Larvae pierce the skin, reach the gut and suck blood from the wall. Wearing shoes blocks the route.", "worms", "enters through bare feet"],
+["Night itching around the anus suggests", ["Pinworm", "Roundworm", "Tapeworm", "Hookworm"], "Female pinworms lay eggs round the anus at night. Treat the whole household and wash bedding.", "worms", "night itching"],
+["The single adult dose of albendazole for roundworm is", ["400 mg", "40 mg", "4 g", "100 micrograms"], "Albendazole stops the worm taking up glucose, so it dies. One 400 mg chewable tablet treats roundworm.", "worms", "albendazole 400 mg once"],
+["Stool becomes hard in constipation because", ["More water is absorbed the longer it stays", "The stomach stops making acid", "Bile increases", "The liver adds salt"], "The colon keeps removing water. Fibre and fluid keep stool soft.", "constipation", "drier and harder"],
+["Before giving a laxative, make sure there is no", ["Blocked intestine", "Headache", "Cough", "Dry skin"], "A laxative squeezing against a block can burst the bowel. Check for vomiting, swelling and no wind.", "constipation", "gut may be blocked"],
+["Which is NOT typical of irritable bowel syndrome?", ["Blood in the stool", "Bloating", "Pain eased by passing stool", "Worse with stress"], "Blood, weight loss or anaemia point to another disease and need investigation.", "ibs", "red flags are not"],
+["Crohn disease differs from ulcerative colitis because it can", ["Affect any part of the gut in patches", "Only affect the rectum", "Never go deep", "Be caused by worms"], "Crohn is patchy and goes through the wall. Colitis is continuous from the rectum and stays in the lining.", "ibd", "patches anywhere"],
+["Long-term prednisolone must be stopped by", ["Slowly reducing the dose", "Stopping at once", "Doubling then stopping", "Switching to antacid"], "The body stops making its own steroid while on tablets. Sudden stopping can cause collapse.", "ibd", "never stop steroids"],
+["Pain on passing stool with a little bright blood suggests", ["Anal fissure", "Gallstones", "Appendicitis", "Hepatitis"], "A tear in the richly nerved lining hurts sharply and the muscle spasms. Soft stool lets it heal.", "haemorrhoids", "tear causing sharp pain"],
+["A hernia that is hard, painful and cannot go back is", ["Strangulated until proved otherwise", "Normal", "Cured", "A lymph node"], "The loop is trapped and losing its blood supply. Do not force it back. Send to surgery.", "hernia", "strangulat"],
+["Most bowel cancers begin as", ["A polyp", "An ulcer in the mouth", "A gallstone", "A worm"], "A polyp changes slowly over years. Removing it prevents cancer.", "bowelcancer", "polyp"],
+["Iron-lack anaemia in an older man should lead to", ["Investigation of the gut", "Only iron and no tests", "A chest X-ray only", "No action"], "Slow hidden bleeding from a stomach or bowel cancer is a common cause. Treating the number alone misses it.", "bowelcancer", "iron-lack anaemia"],
+["A healthy stoma looks", ["Pink or red and moist", "Black and dry", "Pale grey", "Dark purple"], "Good blood supply gives a pink moist surface. Dusky or black means report at once.", "bowelcancer", "pink and moist"],
+["Which hepatitis viruses spread mainly by food and water?", ["A and E", "B and C", "C and D", "B and D"], "A and E leave in stool and enter by mouth. B, C and D travel in blood and body fluids.", "hepatitis", "spread by food and water"],
+["Which hepatitis is especially dangerous in pregnancy?", ["E", "A", "C", "D"], "Hepatitis E can cause liver failure in late pregnancy. Safe water is the main protection.", "hepatitis", "dangerous in pregnancy"],
+["Why does urine turn dark in hepatitis?", ["Bilirubin spills into urine", "Blood sugar rises", "Protein is lost", "The patient eats less"], "The sick liver cannot pass bilirubin into bile, so the water-soluble form leaves through the kidneys.", "hepatitis", "spills into urine"],
+["Which cures most hepatitis C?", ["Direct-acting antiviral tablets", "Rest only", "Vaccine", "Iron"], "These tablets block the virus from copying and cure most people in weeks. Interferon is no longer preferred.", "hepatitis", "direct-acting"],
+["Why does fluid collect in the abdomen in cirrhosis?", ["Low albumin and high portal pressure", "Too much exercise", "High albumin", "Low salt"], "Albumin holds water in the vessels and scar raises pressure. Both push fluid out, and the kidneys keep salt.", "cirrhosis", "low albumin and high portal"],
+["Lactulose in liver disease aims for", ["2 to 3 soft stools daily", "No stool", "10 watery stools", "Less urine"], "It traps ammonia in the gut and passes it out. Too many stools cause dehydration.", "cirrhosis", "2 to 3 soft stools"],
+["Vomiting blood in cirrhosis is often from", ["Swollen veins in the oesophagus", "The gallbladder", "The appendix", "The teeth"], "Portal pressure pushes blood into thin-walled veins that can burst. This is an emergency.", "cirrhosis", "veins burst"],
+["Gallstone pain often follows", ["A fatty meal", "Drinking water", "Sleeping", "A walk"], "Fat makes the gallbladder squeeze. With a stone in the outlet it squeezes against a block.", "gallstones", "fat makes the gallbladder"],
+["Fever, jaundice and right upper pain together suggest", ["Infection of the bile duct", "Constipation", "Gastritis", "Worms"], "Trapped bile becomes infected and germs reach the blood. Urgent antibiotics and drainage are needed.", "gallstones", "infected duct"],
+["Pancreatitis happens when", ["Its enzymes switch on inside the gland", "The stomach has no acid", "The colon twists", "Bile is too thin"], "Enzymes meant for the gut digest the pancreas, causing inflammation and fluid leak.", "pancreatitis", "switch on early"],
+["Typical pancreatitis pain", ["Goes through to the back and eases leaning forward", "Is in the left foot", "Only occurs when hungry", "Moves to the right lower abdomen"], "The pancreas lies at the back, and leaning forward takes weight off it.", "pancreatitis", "leaning forward"],
+["An adult with severe dehydration needs, in total,", ["100 millilitres per kilogram by vein", "10 millilitres per kilogram", "Only sips of water", "1 litre over a day"], "Give 30 in the first 30 minutes and 70 over the next two and a half hours, reassessing often.", "severedehydration", "100 millilitres per kilogram"],
+["The first vital sign to change in gut bleeding is usually", ["A rising pulse", "A falling temperature", "A slow pulse", "High blood pressure"], "The heart speeds up to keep pressure. Pressure falls later, so a normal pressure can mislead.", "gibleed", "fast pulse"],
+["A patient vomiting blood should be placed", ["On the side", "Flat on the back", "Standing", "Head down and face up"], "This lets blood drain out of the mouth and protects the airway.", "gibleed", "on the side"],
+["Appendicitis pain classically", ["Starts round the navel and moves to the right lower abdomen", "Starts in the left shoulder", "Stays in the back", "Starts in the throat"], "Vague gut nerves hurt first, then the inflamed lining over the appendix gives exact pain.", "appendicitis", "navel"],
+["Which test must a woman with right lower pain have?", ["Pregnancy test", "Eye test", "Lung function test", "Hearing test"], "A pregnancy outside the womb can look like appendicitis and can kill.", "appendicitis", "pregnancy test"],
+["A patient with peritonitis usually", ["Lies very still", "Rolls about", "Feels hungry", "Has a soft abdomen"], "Any movement rubs the inflamed lining. In kidney stone colic, people cannot keep still.", "peritonitis", "lies very still"],
+["Air under the diaphragm on an upright chest X-ray means", ["A perforated hollow organ", "Pneumonia", "Heart failure", "Normal gut"], "Gas has escaped from the gut into the abdomen and risen to the top.", "peritonitis", "air means perforation"],
+["The four signs of intestinal obstruction are", ["Colicky pain, vomiting, swelling, no stool or wind", "Cough, fever, rash, itching", "Headache, thirst, hunger, sweating", "Jaundice, itching, bleeding, bruising"], "Nothing can pass, so gut squeezes harder (pain), contents come back (vomiting) and collect (swelling).", "intestinalobstruction", "colicky pain"],
+["In obstruction, constant severe pain warns of", ["Loss of blood supply to the bowel", "Improvement", "Hunger", "Constipation only"], "Colic comes and goes. Constant pain with fever means the wall may be dying.", "intestinalobstruction", "constant pain"],
+["The antidote for paracetamol poisoning is", ["Acetylcysteine", "Naloxone", "Vitamin K", "Protamine"], "It refills the liver's protective store. It works best within 8 hours, but is still given later.", "liverfailure", "acetylcysteine"],
+["Why check glucose often in liver failure?", ["The liver cannot keep sugar up", "Bile raises it", "Patients always eat sweets", "It measures bleeding"], "The liver stores and releases glucose. When it fails, sugar can drop without warning.", "liverfailure", "falls quickly"],
+["Which gland makes both digestive enzymes and insulin?", ["Pancreas", "Liver", "Spleen", "Gallbladder"], "The pancreas pours enzymes into the duodenum and releases insulin into the blood. Damage can cause both fatty stool and diabetes.", "digestive", "pancreas"],
+["In an older person, fullness after a few mouthfuls with weight loss suggests", ["Possible stomach cancer", "Normal ageing", "Hernia of the groin", "Piles"], "A growth takes up space and stiffens the stomach wall. This is an alarm sign needing a camera test.", "stomachcancer", "weight loss"],
+["A child with diarrhoea is very thirsty, restless and has sunken eyes. This shows", ["Some dehydration", "No dehydration", "Constipation", "Liver failure"], "Thirst and restlessness mean fluid is lost but the child is still compensating. Give oral rehydration solution under observation.", "diarrhoea", "dehydration"],
+["Typhoid spreads mainly through", ["Food and water dirtied by stool or urine of carriers", "Mosquito bites", "Coughing", "Touching blood"], "The germ is swallowed. Safe water, hand washing and clean food handling break the chain.", "typhoid", "carrier"],
+["Why avoid aspirin and similar painkillers in cirrhosis?", ["They raise bleeding and kidney injury risk", "They cure too fast", "They raise albumin", "They stop sleep"], "Clotting is already poor and kidneys are under strain. Ask before any medicine.", "cirrhosis", "ask before taking"],
+["Why position a pancreatitis patient leaning forward?", ["It eases pressure on the gland area", "It lowers sugar", "It stops vomiting for ever", "It improves hearing"], "Leaning forward takes the weight of organs off the inflamed pancreas.", "pancreatitis", "leaning forward"],
+["Why not give laxatives or heat for suspected appendicitis?", ["The appendix may burst", "It delays hunger", "It causes jaundice", "It lowers blood pressure only"], "Both can increase gut squeezing or inflammation and rupture the appendix.", "appendicitis", "may burst"],
+["A key danger sign in a groin hernia is", ["Pain, hardness and vomiting", "A soft lump that goes back", "No pain at all", "Lump on coughing only"], "These show a trapped loop that may lose blood supply and block the bowel.", "hernia", "vomiting"],
+["What is the first step in caring for a collapsed patient from diarrhoea?", ["Check airway, breathing and circulation", "Take a full history", "Send a stool sample", "Give a tablet"], "Life comes first. Then start fluid into a vein quickly.", "severedehydration", "airway, breathing"],
+["Why is a stomach tube used in intestinal obstruction?", ["To take off fluid and gas above the block", "To feed the patient", "To give laxatives", "To measure sugar"], "Emptying above the block lowers pressure, eases vomiting and protects the lungs.", "intestinalobstruction", "tube"],
+["Which is an early sign of liver failure worth reporting at once?", ["New confusion or odd behaviour", "Hunger", "A mild headache only", "Dry hair"], "Ammonia affects the brain early. Confusion with jaundice is an emergency.", "liverfailure", "confusion"],
+];
+const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
+let n,score,missed,order;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+// What this phone has seen: {question: {n: times answered, miss: true if last answer was wrong}}
+const KEY='oa-quiz-digestive',ROUND=20;
+let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function remember(q,ok){seen[q]={n:((seen[q]||{}).n||0)+1,miss:!ok};try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}
+// Never-seen first (newest first), then ones you got wrong, then the least practised
+const rank=r=>{const h=seen[r[0]];if(!h)return 0;return h.miss?2:2+h.n};
+function start(){order=shuffle(shuffle(Q).sort((a,b)=>rank(a)-rank(b)).slice(0,ROUND));n=score=0;missed=[];show()}
+function show(){
+  box.textContent='';bunny.src='bunny.webp';
+  if(n===order.length)return end();
+  const [q,opts,why,pg,find]=order[n];
+  say.textContent='You can do this.';
+  const bar=el('div','','bar'),fill=el('div');fill.style.width=(n/order.length*100)+'%';bar.appendChild(fill);
+  box.append(el('p','Question '+(n+1)+' of '+order.length),bar);
+  const h=el('h3',q);box.appendChild(h);oaMark(h);
+  const buttons=shuffle(opts).map(o=>{const b=el('button',o);box.appendChild(b);return b});
+  buttons.forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===opts[0];remember(q,ok);
+    buttons.forEach(x=>{x.disabled=true;if(x.textContent===opts[0]){x.classList.add('right');x.textContent+=' ✓'}});
+    if(ok){score++;say.textContent='Well done!'}else{b.classList.add('wrong');b.textContent+=' ✗';missed.push(order[n]);say.textContent='Good try. Read why, then carry on.';bunny.src='bunny-black.webp'}
+    const c=el('div','','card');const wp=el('p',why);c.appendChild(wp);oaMark(wp);
+    const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);a.target='_blank';c.appendChild(a);
+    const next=el('button',n+1===order.length?'See my score':'Continue');next.onclick=()=>{n++;show();scrollTo(0,0)};
+    box.append(c,next);next.scrollIntoView({block:'nearest'});
+  });
+}
+function end(){
+  say.textContent=score>=16?'Excellent work!':score>=10?'Nice effort. You are getting there.':'Every try shows you what to revise.';
+  box.appendChild(el('h2','You scored '+score+' of '+order.length));
+  if(missed.length){
+    box.appendChild(el('h3','Revise these'));
+    missed.forEach(([q,opts,why,pg,find])=>{const c=el('div','','card');c.style.marginBottom='10px';c.append(el('b',q),el('p','Answer: '+opts[0]+'. '+why));const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);c.appendChild(a);box.appendChild(c);oaMark(c)});
+  }
+  const done=Q.filter(r=>seen[r[0]]).length;
+  box.appendChild(el('p','You have tried '+done+' of '+Q.length+' questions on this phone.'));
+  const again=el('button','Next round');again.onclick=start;box.appendChild(again);
+}
+start();
+</script>
+<script src="flag.js"></script>
+</body></html>
