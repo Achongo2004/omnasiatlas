@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 104. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 106. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -123,6 +123,8 @@ const Q=[
 ["A painful hernia that will not go back with vomiting should be", ["Referred for urgent surgery without forcing it", "Pushed back firmly", "Massaged with oil", "Reviewed next month"], "Forcing may return dead bowel to the abdomen.", "strangulatedhernia", "Never force"],
 ["The medicine of choice for intestinal schistosomiasis is", ["Praziquantel", "Albendazole", "Metronidazole", "Amoxicillin"], "It kills the adult flukes.", "schistosomiasis", "Praziquantel"],
 ["In acute lower gastrointestinal bleeding the first priority is", ["Assess and restore circulation", "Colonoscopy", "Stool test", "Diet history"], "Stabilise before searching for the source.", "lowergibleed", "Stabilise first"],
+["Testing for coeliac disease should be done", ["While the person still eats gluten", "After a month without gluten", "Only after surgery", "Only during fasting"], "Removing gluten can give a false negative.", "coeliac", "still eating gluten"],
+["Which vitamins are lost when fat is not absorbed?", ["A, D, E and K", "B1, B2, B3 and C", "B12 and C only", "Folate and B6 only"], "They are fat soluble.", "malabsorption", "A, D, E and K"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
