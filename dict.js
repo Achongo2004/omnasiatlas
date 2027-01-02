@@ -526,7 +526,13 @@
     "kaposi": "A cancer of vessel lining cells linked to a herpes virus.",
     "caseation": "Soft, cheese-like dead tissue typical of tuberculosis.",
     "autoinjector": "A pen-like device that gives one set dose of adrenaline.",
-    "rasburicase": "A medicine that quickly breaks down uric acid."
+    "rasburicase": "A medicine that quickly breaks down uric acid.",
+    "semaglutide": "A weekly injection or tablet that lowers sugar and weight.",
+    "tirzepatide": "A weekly injection that lowers sugar and weight.",
+    "ivabradine": "A medicine that slows the heart without lowering blood pressure.",
+    "sacubitril": "Part of a combined heart failure medicine that keeps helpful heart hormones active.",
+    "valsartan": "A \"-sartan\" medicine that relaxes blood vessels.",
+    "gliflozin": "A medicine that passes sugar and salt out in urine and protects the heart."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

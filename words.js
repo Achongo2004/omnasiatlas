@@ -1,6 +1,12 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"semaglutide":"A weekly injection or tablet that lowers sugar and weight.",
+"tirzepatide":"A weekly injection that lowers sugar and weight.",
+"ivabradine":"A medicine that slows the heart without lowering blood pressure.",
+"sacubitril":"Part of a combined heart failure medicine that keeps helpful heart hormones active.",
+"valsartan":"A \"-sartan\" medicine that relaxes blood vessels.",
+"gliflozin":"A medicine that passes sugar and salt out in urine and protects the heart.",
 "filariasis":"A worm infection spread by mosquitoes that damages lymph vessels.",
 "microfilariae":"The tiny young worms found in the blood.",
 "elephantiasis":"Very large, thick-skinned swelling from long-blocked lymph.",
