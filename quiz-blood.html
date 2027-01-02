@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Blood and lymphatic quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 75. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 85. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -94,6 +94,16 @@ const Q=[
 ["A person with haemophilia hits their head. First", ["Give factor replacement, then scan", "Scan first and wait", "Give aspirin", "Send home to sleep"], "Bleeding inside the skull can be slow and silent at first. Replacing the missing factor stops it, so it comes before the scan.", "haemophiliableed", "immediately at a high dose"],
 ["The most immediately dangerous change in tumour lysis is", ["High potassium", "Low iron", "High vitamin B12", "Low bilirubin"], "Breaking down many cancer cells releases potassium into the blood. High potassium can suddenly disturb the heart rhythm, so monitor the tracing and levels.", "tumourlysis", "dangerous heart rhythm"],
 ["Rasburicase must not be given in", ["G6PD deficiency", "Iron deficiency", "Hay fever", "Flat feet"], "Rasburicase breaks down uric acid and produces hydrogen peroxide. Red cells without G6PD cannot handle it and burst, so test first when possible.", "tumourlysis", "G6PD deficiency (causes"],
+["Why is a blood film for filariasis often taken at night?", ["The young worms circulate mostly then", "The laboratory stain works only after sunset", "The adult worms sleep in the blood", "The patient is calmer for the test"], "The young worms are most numerous in the blood at night.", "filariasis", "night"],
+["What best stops repeated fever attacks in a swollen limb from filariasis?", ["Daily washing and skin care", "Water tablets every morning", "Cutting the thick skin away", "Keeping the limb always down"], "Germs enter through broken skin.", "filariasis", "Wash the limb daily"],
+["A child's jaw swelling doubled in a few days. What should the nurse do?", ["Arrange urgent referral today", "Give antibiotics and review monthly", "Apply a warm cloth at home for weeks", "Wait for the loose teeth to fall out"], "Burkitt lymphoma grows very fast.", "burkitt", "same day"],
+["After chemotherapy starts for Burkitt lymphoma, which result is most urgent?", ["A high potassium level", "A slightly high glucose", "A low cholesterol level", "A mildly low sodium"], "High potassium can stop the heart.", "burkitt", "potassium"],
+["Which virus causes Kaposi sarcoma?", ["Human herpesvirus 8", "Human papillomavirus", "Hepatitis A virus", "Rubella virus"], "It lives in the vessel lining cells.", "kaposi", "herpesvirus 8"],
+["Which route is fatal for vincristine?", ["Into the spinal fluid", "Into a large arm vein", "Through a central line", "By a slow vein drip"], "Vincristine is for veins only.", "kaposi", "into the spine"],
+["A neck node is painless, matted and six weeks old. What is the first thought?", ["Tuberculosis, and test for it", "A simple sore throat only", "An insect bite that will settle", "A normal node needing nothing"], "Slow matted nodes suggest tuberculosis.", "tblymph", "think tuberculosis"],
+["Why is tuberculosis treatment continued after the swelling goes?", ["Hidden germs survive and return", "The scar needs medicine to fade", "The tablets build new lymph nodes", "The liver needs them to recover"], "Stopping early breeds resistance.", "tblymph", "Finish all months"],
+["Where is an adrenaline autoinjector given?", ["Into the outer mid-thigh", "Into the inner upper arm", "Under the skin of the belly", "Into the front of the neck"], "The thigh muscle absorbs quickly.", "lymphprocedures", "outer mid-thigh"],
+["Why are vaccines needed when the spleen is removed?", ["The spleen clears certain germs", "The spleen makes all vitamins", "The liver stops working without it", "The blood group changes after"], "Without it some infections kill within hours.", "lymphprocedures", "clears these germs"]
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;

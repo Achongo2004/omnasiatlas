@@ -520,7 +520,13 @@
     "orthostatic": "To do with standing up.",
     "thrombophlebitis": "A clot with inflammation in a vein.",
     "phaeochromocytoma": "A tumour that releases bursts of adrenaline.",
-    "schistosomiasis": "Bilharzia, a worm infection caught from fresh water."
+    "schistosomiasis": "Bilharzia, a worm infection caught from fresh water.",
+    "microfilariae": "The tiny young worms found in the blood.",
+    "burkitt": "A very fast-growing cancer of B lymphocytes.",
+    "kaposi": "A cancer of vessel lining cells linked to a herpes virus.",
+    "caseation": "Soft, cheese-like dead tissue typical of tuberculosis.",
+    "autoinjector": "A pen-like device that gives one set dose of adrenaline.",
+    "rasburicase": "A medicine that quickly breaks down uric acid."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

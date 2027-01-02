@@ -1,6 +1,17 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"filariasis":"A worm infection spread by mosquitoes that damages lymph vessels.",
+"microfilariae":"The tiny young worms found in the blood.",
+"elephantiasis":"Very large, thick-skinned swelling from long-blocked lymph.",
+"hydrocele":"A collection of fluid round the testicle.",
+"podoconiosis":"Leg swelling caused by irritating soil particles entering bare feet.",
+"burkitt":"A very fast-growing cancer of B lymphocytes.",
+"kaposi":"A cancer of vessel lining cells linked to a herpes virus.",
+"caseation":"Soft, cheese-like dead tissue typical of tuberculosis.",
+"autoinjector":"A pen-like device that gives one set dose of adrenaline.",
+"rasburicase":"A medicine that quickly breaks down uric acid.",
+"allopurinol":"A medicine that stops uric acid from forming.",
 "angioplasty":"Opening a narrowed blood vessel with a small balloon.",
 "embolectomy":"Removing a clot that travelled and blocked a vessel.",
 "fasciotomy":"Cutting the tight covering of a muscle to relieve pressure.",
