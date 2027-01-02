@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Urinary quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 69. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 71. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -88,6 +88,8 @@ const Q=[
 ["A protein intake for nephrotic syndrome should be", ["Normal, not high", "Very high", "None", "Only from soda"], "Very high protein can worsen the leak.", "nephrotic", "normal protein"],
 ["Which test checks how well kidneys filter?", ["Creatinine with estimated filtration rate", "Bilirubin", "Amylase", "Clotting time"], "Creatinine rises as filtering falls.", "ckd", "estimated filtration"],
 ["After recovery from acute kidney injury, follow up at", ["3 months", "10 years", "Never", "1 day only"], "Some people are left with chronic disease.", "aki", "3 months"],
+["What is hydronephrosis?", ["Swelling of the kidney from urine that cannot drain", "Infection of the bladder", "A stone in the urethra", "Loss of protein in urine"], "Urine backs up behind a blockage and stretches the kidney. Tip: hydro means water, nephro means kidney.", "urinaryobstruction", "swells the kidney"],
+["Why does breathing become deep and fast in metabolic acidosis?", ["To blow off carbon dioxide", "To take in more potassium", "To raise blood urea", "To make more urine"], "Breathing out carbon dioxide lowers the acid level while the kidneys are failing.", "uraemiaacidosis", "blow off"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
