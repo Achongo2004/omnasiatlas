@@ -1,7 +1,7 @@
 // OmnasiAtlas highlighter: highlights are saved only in this browser.
 (function () {
   var key = 'oa-highlights:' + location.pathname.split('/').pop();
-  var colours = { yellow: '#ffe45c', green: '#9be37a', blue: '#8fd3ff', pink: '#ffa8c8' };
+  var colours = { yellow: '#ffe45c', green: '#9be37a', blue: '#8fd3ff', pink: '#ffa8c8', orange: '#ffbd66', purple: '#d3b3ff', red: '#ff9b8f', teal: '#7fe3d4' };
   var saved = [], chosen = null;
   try { saved = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
   function store() { try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} }
@@ -41,12 +41,12 @@
 
   var bar = document.createElement('div');
   bar.id = 'oa-bar';
-  bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;gap:12px;background:#222;padding:10px 14px;border-radius:30px;z-index:99;white-space:nowrap';
+  bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;gap:8px;background:#222;padding:10px 12px;border-radius:30px;z-index:99;white-space:nowrap';
   function button(label, bg, action) {
     var b = document.createElement('button');
     b.setAttribute('aria-label', label);
     b.textContent = bg ? '' : label;
-    b.style.cssText = 'border:0;border-radius:20px;height:36px;min-width:36px;padding:0 ' + (bg ? '0' : '14px') + ';background:' + (bg || '#fff') + ';color:#000';
+    b.style.cssText = 'border:0;border-radius:20px;height:32px;min-width:32px;padding:0 ' + (bg ? '0' : '14px') + ';background:' + (bg || '#fff') + ';color:#000';
     b.onpointerdown = function (e) { e.preventDefault(); };
     b.onclick = action;
     bar.appendChild(b);
