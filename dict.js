@@ -497,7 +497,17 @@
     "compartment syndrome": "Swelling inside a tight muscle space that cuts off its own blood supply.",
     "hydrops": "Severe swelling of an unborn baby, usually from heart failure.",
     "inhibitors": "Antibodies that stop given clotting factor from working.",
-    "blast crisis": "A chronic leukaemia suddenly behaving like an acute one."
+    "blast crisis": "A chronic leukaemia suddenly behaving like an acute one.",
+    "surfactant": "A soapy film inside the air sacs that stops them sticking shut.",
+    "haemothorax": "Blood in the space between the lung and chest wall.",
+    "pneumoconiosis": "Lung disease caused by breathing in dust at work.",
+    "laryngectomy": "An operation to remove the voice box.",
+    "percussion": "Tapping on the body and listening to the sound.",
+    "nasopharynx": "The space at the back of the nose, above the soft palate.",
+    "haematoma": "A collection of blood trapped in the tissues.",
+    "restrictive": "A pattern where stiff lungs cannot fill fully.",
+    "spacer": "A tube fitted to an inhaler that holds the medicine so it can be breathed in easily.",
+    "nebuliser": "A machine that turns liquid medicine into a mist to breathe."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {
