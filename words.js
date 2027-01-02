@@ -1,6 +1,14 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"pericardiocentesis":"Drawing fluid out from around the heart with a needle.",
+"orthopnoea":"Breathlessness when lying flat.",
+"cardioversion":"A planned electric shock, timed to the heartbeat, to restore a normal rhythm.",
+"catheterisation":"Passing a thin tube through a blood vessel into the heart.",
+"myxoma":"A soft, non-cancer growth, usually inside a heart chamber.",
+"valvotomy":"Stretching or cutting a narrowed valve open.",
+"hypertrophy":"Thickening of a muscle or organ.",
+"immunoglobulin":"Antibodies given as a medicine.",
 "surfactant":"A soapy film inside the air sacs that stops them sticking shut.",
 "haemothorax":"Blood in the space between the lung and chest wall.",
 "pneumoconiosis":"Lung disease caused by breathing in dust at work.",

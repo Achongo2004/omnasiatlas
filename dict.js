@@ -507,7 +507,12 @@
     "haematoma": "A collection of blood trapped in the tissues.",
     "restrictive": "A pattern where stiff lungs cannot fill fully.",
     "spacer": "A tube fitted to an inhaler that holds the medicine so it can be breathed in easily.",
-    "nebuliser": "A machine that turns liquid medicine into a mist to breathe."
+    "nebuliser": "A machine that turns liquid medicine into a mist to breathe.",
+    "catheterisation": "Passing a thin tube through a blood vessel into the heart.",
+    "myxoma": "A soft, non-cancer growth, usually inside a heart chamber.",
+    "valvotomy": "Stretching or cutting a narrowed valve open.",
+    "hypertrophy": "Thickening of a muscle or organ.",
+    "immunoglobulin": "Antibodies given as a medicine."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {
