@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 86. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 88. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -105,6 +105,8 @@ const Q=[
 ["Which is the safest way to position a baby with a cleft palate for feeding?", ["Upright", "Flat on the back", "Face down", "Head lower than body"], "Upright feeding reduces milk going into the nose and lungs.", "cleftlippalate", "Feed upright"],
 ["Difficulty swallowing both liquids and solids from the start suggests", ["Achalasia", "Dental caries", "Gastritis", "Appendicitis"], "The lower ring does not relax and the waves fail, so even liquids collect.", "achalasia", "solids and liquids"],
 ["Which swallowed object needs removal at once from the oesophagus?", ["Button battery", "A small smooth coin in the stomach", "A seed", "A piece of soft bread already passed"], "A battery burns the wall within hours.", "swallowedobject", "battery"],
+["A young baby with forceful vomiting who is hungry afterwards suggests", ["Pyloric stenosis", "Appendicitis", "Cholera", "Hepatitis"], "The thickened outlet stops milk leaving the stomach.", "pyloricstenosis", "projectile"],
+["Which test cannot prove that Helicobacter is cured?", ["Blood antibody test", "Breath test", "Stool antigen test", "Biopsy"], "Antibodies stay long after the germ has gone.", "hpylori", "cannot prove cure"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
