@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 91. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 93. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -110,6 +110,8 @@ const Q=[
 ["Hand hygiene for a patient with Clostridioides difficile should be with", ["Soap and water", "Alcohol gel only", "Water only", "No cleaning if gloved"], "Alcohol does not kill the spores.", "colitis", "soap and water"],
 ["A newborn with no stool after 48 hours and a swollen abdomen may have", ["Hirschsprung disease", "Appendicitis", "Gallstones", "Haemorrhoids"], "Missing nerve cells stop the bowel emptying.", "hirschsprung", "meconium"],
 ["Sudden abdominal pain far worse than the examination findings suggests", ["Ischaemic bowel", "Constipation", "Irritable bowel", "Reflux"], "Bowel can be dying before the abdomen turns rigid.", "bowelischaemia", "out of proportion"],
+["A woman of childbearing age with an acute abdomen must have", ["A pregnancy test", "An enema", "A laxative", "A barium meal"], "Ectopic pregnancy must be excluded early.", "acuteabdomen", "Ectopic pregnancy"],
+["A tender right lower abdominal lump several days after the onset of appendicitis is often managed first with", ["Antibiotics and close observation", "Enema", "Massage of the lump", "A high-fibre diet at once"], "The mass is walled off; escalate if pulse, fever or size rise.", "appendicitis", "mark the lump"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
