@@ -549,7 +549,12 @@
     "furosemide": "A strong water medicine.",
     "tranexamic": "Tranexamic acid helps stop clots being broken down, so bleeding slows.",
     "citrate": "A chemical that stops stored blood clotting; it also binds calcium.",
-    "tourniquet": "A tight band round a limb to stop severe bleeding."
+    "tourniquet": "A tight band round a limb to stop severe bleeding.",
+    "mesothelioma": "A cancer of the lining round the lung or abdomen, linked to asbestos.",
+    "asbestosis": "Lung scarring caused by asbestos fibres.",
+    "pleurodesis": "Sealing the space round the lung so fluid cannot collect again.",
+    "irradiated": "Treated with radiation so donor white cells cannot multiply.",
+    "haemochromatosis": "Too much iron stored in the body."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

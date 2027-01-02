@@ -1,6 +1,14 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"mesothelioma":"A cancer of the lining round the lung or abdomen, linked to asbestos.",
+"asbestosis":"Lung scarring caused by asbestos fibres.",
+"pleurodesis":"Sealing the space round the lung so fluid cannot collect again.",
+"irradiated":"Treated with radiation so donor white cells cannot multiply.",
+"haemochromatosis":"Too much iron stored in the body.",
+"venesection":"Removing blood from a vein as treatment.",
+"asystole":"No electrical activity in the heart; a flat line.",
+"fibrillation":"Chaotic quivering of heart muscle instead of proper beats.",
 "quinsy":"A pocket of pus beside the tonsil.",
 "peritonsillar":"Around the tonsil.",
 "trismus":"Being unable to open the mouth fully because the jaw muscles are in spasm.",
