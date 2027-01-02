@@ -566,7 +566,27 @@
     "gliclazide": "A diabetes tablet that releases insulin.",
     "empagliflozin": "A medicine that lets sugar leave in the urine.",
     "glargine": "A long acting insulin.",
-    "isophane": "An intermediate acting insulin."
+    "isophane": "An intermediate acting insulin.",
+    "stylopharyngeus": "A thin lengthwise throat muscle that lifts the pharynx and larynx when you swallow.",
+    "palatopharyngeus": "A muscle from the soft palate down to the pharynx; it lifts the throat in swallowing.",
+    "salpingopharyngeus": "A small muscle from the ear tube to the pharynx; it lifts the throat and helps open the tube.",
+    "glossopharyngeal nerves, glossopharyngeal nerve, glossopharyngeal": "The ninth pair of nerves from the brain. They give taste and feeling to the back of the tongue and throat and help swallowing.",
+    "mucociliary escalator, mucociliary": "Mucus traps dust and germs, and tiny hairs (cilia) carry it up and out of the airway.",
+    "lobar": "Belonging to a lobe, a large section of the lung.",
+    "cardiac notch": "The dent in the front edge of the left lung where the heart sits.",
+    "quiet inspiration": "Normal, restful breathing in.",
+    "sternocleidomastoid": "The large neck muscle from behind the ear to the breastbone and collarbone.",
+    "scalenes, scalene": "Neck muscles from the spine to the top two ribs; they lift the ribs when breathing is hard.",
+    "passive recoil": "Springing back on its own, like a stretched rubber band, with no muscle work.",
+    "tender nodes, tender node": "Lymph glands that are swollen and hurt when touched, usually from nearby infection.",
+    "parotid": "The large saliva gland in front of and below the ear.",
+    "parotitis": "Inflammation and swelling of the parotid gland.",
+    "orchitis": "Inflammation of a testis.",
+    "hilum": "The place on an organ where vessels, tubes and nerves enter and leave.",
+    "carina": "The ridge where the windpipe divides into two bronchi.",
+    "cribriform plate, cribriform": "The thin, sieve-like bone between the nose and the brain.",
+    "jugulodigastric": "The lymph node just below the angle of the jaw that drains the tonsil.",
+    "crypts": "Deep pits in the surface of a tissue."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {
