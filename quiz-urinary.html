@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Urinary quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 71. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 73. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -90,6 +90,8 @@ const Q=[
 ["After recovery from acute kidney injury, follow up at", ["3 months", "10 years", "Never", "1 day only"], "At 3 months the team can tell whether function has recovered or chronic disease has developed. Waiting years misses it.", "aki", "3 months"],
 ["What is hydronephrosis?", ["Swelling of the kidney from urine that cannot drain", "An infection limited to the inner lining of the bladder", "A stone in the urethra", "Loss of protein in urine"], "Urine backs up behind a blockage and stretches the kidney. Tip: hydro means water, nephro means kidney.", "urinaryobstruction", "swells the kidney"],
 ["Why does breathing become deep and fast in metabolic acidosis?", ["To blow off carbon dioxide", "To take more potassium into the blood from the air", "To raise blood urea", "To make more urine"], "Breathing out carbon dioxide lowers the acid level while the kidneys are failing.", "uraemiaacidosis", "blow off"],
+["A 70 kg adult has urosepsis with low blood pressure. About how much balanced fluid is usual in the first 3 hours?", ["2100 millilitres", "210 millilitres", "700 millilitres", "7000 millilitres"], "30 mL per kg times 70 kg is 2100 mL, given in boluses with the chest checked each time.", "urosepsis", "30 millilitres per kilogram"],
+["A patient's nephrostomy tube has fallen out. What do you do?", ["Cover the site and call the doctor at once", "Push it back in yourself", "Wait for the next ward round", "Clamp the urine bag"], "The track closes quickly and the kidney cannot drain. Pushing it back can injure the kidney.", "urosepsis", "falls out"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;

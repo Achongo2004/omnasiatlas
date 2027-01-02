@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 106. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 112. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -125,6 +125,12 @@ const Q=[
 ["In acute lower gastrointestinal bleeding the first priority is", ["Assess and restore circulation", "Colonoscopy before anything else is done", "Stool test", "Diet history"], "Stabilise before searching for the source.", "lowergibleed", "Stabilise first"],
 ["Testing for coeliac disease should be done", ["While the person still eats gluten", "After a month without gluten", "Only after surgery", "Only during fasting"], "Removing gluten can give a false negative.", "coeliac", "still eating gluten"],
 ["Which vitamins are lost when fat is not absorbed?", ["A, D, E and K", "B1, B2, B3 and C", "B12 and C only", "Folate and B6 only"], "They are fat soluble.", "malabsorption", "A, D, E and K"],
+["Why is a patient kept nil by mouth after upper endoscopy?", ["The throat is still numb and cannot protect the airway", "The stomach must stay empty to heal the biopsy for two days", "The sedative makes all food poisonous", "The camera leaves the oesophagus blocked"], "Wait for the gag reflex to return, then give sips. The other reasons are not true.", "digestiveprocedures", "gag reflex returns"],
+["Why is bowel preparation given before colonoscopy?", ["Stool hides disease from view", "It stops bleeding during the test", "It puts the patient to sleep", "It prevents infection of the joints"], "An empty bowel lets the lining be seen. Preparation does not sedate or stop bleeding.", "digestiveprocedures", "stool hides disease"],
+["After a liver biopsy, which position is usual?", ["On the right side", "On the left side", "Standing and walking", "Head down and legs up"], "Lying on the right presses the puncture site against the body wall and limits bleeding.", "digestiveprocedures", "right side"],
+["A healthy stoma should look", ["Pink or red and moist", "Dusky and dry", "White and hard", "Black and sunken"], "Colour shows blood supply. Dusky, black or sunken stomas need urgent review.", "bowelcancer", "pink or red and moist"],
+["A 12 kg child has some dehydration. How much oral rehydration solution in 4 hours?", ["900 millilitres", "120 millilitres", "450 millilitres", "2400 millilitres"], "75 mL per kg times 12 kg is 900 mL. Check the child again after 4 hours.", "diarrhoea", "75 millilitres per kilogram"],
+["A baby under 1 year is choking and cannot cry. What do you do?", ["Back blows then chest thrusts", "Abdominal thrusts", "Sweep the mouth with a finger", "Give a drink of water"], "Abdominal thrusts can injure a baby's organs, and blind sweeps push the object deeper.", "swallowedobject", "chest thrusts"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
