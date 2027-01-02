@@ -41,7 +41,7 @@
 
   var bar = document.createElement('div');
   bar.id = 'oa-bar';
-  bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;gap:8px;background:#222;padding:10px 12px;border-radius:30px;z-index:99;white-space:nowrap';
+  bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;flex-wrap:wrap;justify-content:center;width:max-content;max-width:94vw;box-sizing:border-box;gap:8px;background:#222;padding:10px 12px;border-radius:30px;z-index:99;white-space:nowrap';
   function button(label, bg, action) {
     var b = document.createElement('button');
     b.setAttribute('aria-label', label);
