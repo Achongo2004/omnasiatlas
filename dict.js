@@ -533,7 +533,23 @@
     "sacubitril": "Part of a combined heart failure medicine that keeps helpful heart hormones active.",
     "valsartan": "A \"-sartan\" medicine that relaxes blood vessels.",
     "gliflozin": "A medicine that passes sugar and salt out in urine and protects the heart.",
-    "hepcidin": "A liver hormone that controls how much iron is released into the blood."
+    "hepcidin": "A liver hormone that controls how much iron is released into the blood.",
+    "quinsy": "A pocket of pus beside the tonsil.",
+    "peritonsillar": "Around the tonsil.",
+    "uvula": "The small flap hanging at the back of the soft palate.",
+    "adenoid, adenoids": "Defence tissue high at the back of the nose, behind the soft palate.",
+    "adenoiditis": "Swelling and infection of the adenoid.",
+    "adenoidectomy": "An operation to remove the adenoid.",
+    "grommets, grommet": "Tiny tubes placed in the eardrum to let air into the middle ear.",
+    "mometasone": "A steroid medicine used as a nose spray.",
+    "bronchoscope": "A thin tube with a light used to look into and clear the airways.",
+    "captopril": "A medicine that widens blood vessels and eases the work of the heart.",
+    "spironolactone": "A water medicine that saves potassium.",
+    "digoxin": "A heart medicine that makes the beat stronger and slower, with a narrow safety margin.",
+    "furosemide": "A strong water medicine.",
+    "tranexamic": "Tranexamic acid helps stop clots being broken down, so bleeding slows.",
+    "citrate": "A chemical that stops stored blood clotting; it also binds calcium.",
+    "tourniquet": "A tight band round a limb to stop severe bleeding."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

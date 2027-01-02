@@ -1,6 +1,23 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"quinsy":"A pocket of pus beside the tonsil.",
+"peritonsillar":"Around the tonsil.",
+"trismus":"Being unable to open the mouth fully because the jaw muscles are in spasm.",
+"uvula":"The small flap hanging at the back of the soft palate.",
+"adenoid":"Defence tissue high at the back of the nose, behind the soft palate.",
+"adenoids":"Defence tissue high at the back of the nose, behind the soft palate.",
+"adenoiditis":"Swelling and infection of the adenoid.",
+"adenoidectomy":"An operation to remove the adenoid.",
+"grommets":"Tiny tubes placed in the eardrum to let air into the middle ear.",
+"grommet":"Tiny tubes placed in the eardrum to let air into the middle ear.",
+"mometasone":"A steroid medicine used as a nose spray.",
+"bronchoscope":"A thin tube with a light used to look into and clear the airways.",
+"captopril":"A medicine that widens blood vessels and eases the work of the heart.",
+"digoxin":"A heart medicine that makes the beat stronger and slower, with a narrow safety margin.",
+"tranexamic":"Tranexamic acid helps stop clots being broken down, so bleeding slows.",
+"citrate":"A chemical that stops stored blood clotting; it also binds calcium.",
+"tourniquet":"A tight band round a limb to stop severe bleeding.",
 "hepcidin":"A liver hormone that controls how much iron is released into the blood.",
 "cryoprecipitate":"A blood product rich in fibrinogen, used to help blood clot.",
 "desmopressin":"A medicine that releases stored clotting factors and holds water.",
