@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 84. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 86. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -103,6 +103,8 @@ const Q=[
 ["What is done in a fundoplication?", ["The top of the stomach is wrapped round the lower oesophagus", "The gallbladder is removed", "The stomach is removed", "A stoma is made"], "The wrap strengthens the closing ring so acid flows back less.", "gord", "wrapped around the lower oesophagus"],
 ["Pain and swelling under the jaw at mealtimes suggests", ["Salivary gland stone", "Dental caries", "Glossitis", "Leukoplakia"], "Saliva made for the meal cannot get past the stone.", "oraldisorders", "mealtimes"],
 ["Which is the safest way to position a baby with a cleft palate for feeding?", ["Upright", "Flat on the back", "Face down", "Head lower than body"], "Upright feeding reduces milk going into the nose and lungs.", "cleftlippalate", "Feed upright"],
+["Difficulty swallowing both liquids and solids from the start suggests", ["Achalasia", "Dental caries", "Gastritis", "Appendicitis"], "The lower ring does not relax and the waves fail, so even liquids collect.", "achalasia", "solids and liquids"],
+["Which swallowed object needs removal at once from the oesophagus?", ["Button battery", "A small smooth coin in the stomach", "A seed", "A piece of soft bread already passed"], "A battery burns the wall within hours.", "swallowedobject", "battery"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
