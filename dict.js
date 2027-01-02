@@ -489,7 +489,15 @@
     "refeeding syndrome": "Dangerous shifts of salts in the blood when a starved person is fed too fast.",
     "enterocolitis": "Serious inflammation of the small and large bowel.",
     "yolk sac": "A small sac that feeds the embryo very early in pregnancy.",
-    "dihydrotestosterone": "A strong form of male hormone that makes the prostate grow."
+    "dihydrotestosterone": "A strong form of male hormone that makes the prostate grow.",
+    "rupture": "A tear or bursting of an organ or vessel.",
+    "cardiomyopathy": "Disease of the heart muscle itself.",
+    "hypersplenism": "An overactive spleen that removes too many blood cells.",
+    "tumour lysis": "Cancer cells dying together and releasing salts and uric acid into the blood.",
+    "compartment syndrome": "Swelling inside a tight muscle space that cuts off its own blood supply.",
+    "hydrops": "Severe swelling of an unborn baby, usually from heart failure.",
+    "inhibitors": "Antibodies that stop given clotting factor from working.",
+    "blast crisis": "A chronic leukaemia suddenly behaving like an acute one."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

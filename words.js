@@ -1,6 +1,19 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"rupture":"A tear or bursting of an organ or vessel.",
+"arrhythmia":"An abnormal heart rhythm.",
+"arrhythmias":"An abnormal heart rhythm.",
+"embolism":"A clot or other material that travels in the blood and blocks a vessel.",
+"emboli":"A clot or other material that travels in the blood and blocks a vessel.",
+"sequestration":"Blood trapped suddenly in an organ, usually the spleen.",
+"thrombosis":"A clot forming inside a blood vessel.",
+"hypersplenism":"An overactive spleen that removes too many blood cells.",
+"compartment syndrome":"Swelling inside a tight muscle space that cuts off its own blood supply.",
+"hydrops":"Severe swelling of an unborn baby, usually from heart failure.",
+"inhibitors":"Antibodies that stop given clotting factor from working.",
+"leukaemia":"Cancer of the blood-forming cells in the marrow.",
+"blast crisis":"A chronic leukaemia suddenly behaving like an acute one.",
 "enamel":"The hard outer coat of a tooth.",
 "dentine":"The softer layer of a tooth under the enamel.",
 "barrett oesophagus":"A change in the oesophagus lining after long reflux, which raises cancer risk.",
