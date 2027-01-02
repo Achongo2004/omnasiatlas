@@ -554,7 +554,19 @@
     "asbestosis": "Lung scarring caused by asbestos fibres.",
     "pleurodesis": "Sealing the space round the lung so fluid cannot collect again.",
     "irradiated": "Treated with radiation so donor white cells cannot multiply.",
-    "haemochromatosis": "Too much iron stored in the body."
+    "haemochromatosis": "Too much iron stored in the body.",
+    "islets, islet": "Small groups of hormone cells in the pancreas.",
+    "hypothalamus": "The part of the brain that controls the pituitary gland.",
+    "ketoacidosis": "Dangerous build up of ketone acids in the blood.",
+    "hyperosmolar": "Blood that is far too concentrated.",
+    "osmolality": "How concentrated the blood is.",
+    "hypoglycaemia": "Blood sugar that is too low.",
+    "sulfonylurea, sulfonylureas": "Diabetes tablets that make the pancreas release insulin.",
+    "metformin": "The usual first tablet for type 2 diabetes.",
+    "gliclazide": "A diabetes tablet that releases insulin.",
+    "empagliflozin": "A medicine that lets sugar leave in the urine.",
+    "glargine": "A long acting insulin.",
+    "isophane": "An intermediate acting insulin."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

@@ -1,6 +1,21 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"islets":"Small groups of hormone cells in the pancreas.",
+"islet":"Small groups of hormone cells in the pancreas.",
+"hypothalamus":"The part of the brain that controls the pituitary gland.",
+"ketone":"Acids made when fat is burned for fuel because insulin is lacking.",
+"ketoacidosis":"Dangerous build up of ketone acids in the blood.",
+"hyperosmolar":"Blood that is far too concentrated.",
+"osmolality":"How concentrated the blood is.",
+"hypoglycaemia":"Blood sugar that is too low.",
+"sulfonylurea":"Diabetes tablets that make the pancreas release insulin.",
+"sulfonylureas":"Diabetes tablets that make the pancreas release insulin.",
+"metformin":"The usual first tablet for type 2 diabetes.",
+"gliclazide":"A diabetes tablet that releases insulin.",
+"empagliflozin":"A medicine that lets sugar leave in the urine.",
+"glargine":"A long acting insulin.",
+"isophane":"An intermediate acting insulin.",
 "mesothelioma":"A cancer of the lining round the lung or abdomen, linked to asbestos.",
 "asbestosis":"Lung scarring caused by asbestos fibres.",
 "pleurodesis":"Sealing the space round the lung so fluid cannot collect again.",
