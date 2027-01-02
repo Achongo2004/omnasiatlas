@@ -54,10 +54,11 @@
   var copyBox = make('textarea', field + ';display:none');
   copyBox.rows = 8; copyBox.readOnly = true;
   var list = make('div');
+  var clear = make('button', btn + 'background:#fff;color:#8a2b1d;border:1px solid #8a2b1d;margin:8px 0', 'Clear all flags');
   [close, make('h3', 'margin:4px 0 8px', '🚩 Flag'),
    make('label', '', 'The part (optional)'), quote, make('label', '', 'My question or comment'), note, make('label', '', 'Your name (optional)'), name, save, msg,
    make('h4', 'margin:14px 0 6px', 'All my flags'), send, copyBox,
-   make('p', 'font-size:.85rem;color:#444;margin:0', 'Flags go to the OmnasiAtlas review sheet. Do not type patient details.'), list
+   make('p', 'font-size:.85rem;color:#444;margin:0', 'Flags go to the OmnasiAtlas review sheet. Do not type patient details.'), clear, list
   ].forEach(function (el) { panel.appendChild(el); });
 
   function draw() {
@@ -66,6 +67,7 @@
     tab.setAttribute('aria-label', 'Flag (' + flags.length + ')');
     if (flags.length) tab.appendChild(make('span', 'position:absolute;top:-4px;right:-2px;background:#D5D8A8;color:#000;border-radius:10px;padding:0 5px;font-size:.7rem', String(flags.length)));
     list.textContent = '';
+    clear.style.display = flags.length ? '' : 'none';
     flags.slice().reverse().forEach(function (f) {
       var box = make('div', 'border-top:1px solid #999;padding:8px 0;overflow-wrap:break-word');
       var link = make('a', 'color:#000;font-weight:bold', f.title);
@@ -106,6 +108,14 @@
     if (navigator.share) navigator.share({ text: text }).catch(function (e) { if (e.name !== 'AbortError') byHand(); });
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { msg.textContent = 'Flags copied.'; }, byHand);
     else byHand();
+  };
+  clear.onclick = function () {
+    load();
+    var waiting = flags.filter(function (f) { return !f.sent; }).length;
+    var ask = 'Clear all ' + flags.length + ' flags from this device? Sent flags stay in the sheet.';
+    if (waiting) ask += ' ' + waiting + ' not sent yet will be lost.';
+    if (!confirm(ask)) return;
+    flags = []; store(); draw(); copyBox.style.display = 'none'; msg.textContent = 'All flags cleared from this device.';
   };
   var picked = '';
   tab.onpointerdown = function (e) { e.preventDefault(); picked = String(getSelection()).trim(); };
