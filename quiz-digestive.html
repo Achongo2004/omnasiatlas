@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 81. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 82. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -100,6 +100,7 @@ const Q=[
 ["Circular rings of tissue coming out of the anus suggest", ["Full thickness rectal prolapse", "Anal fissure", "Pruritus ani", "Anal stenosis"], "The whole bowel wall slides out, giving rings. Piles give separate lumps.", "rectalprolapse", "circular rings"],
 ["Which must be excluded before treating watery leakage as diarrhoea in an older person?", ["Faecal impaction", "Threadworms", "Anal fissure", "Haemorrhoids"], "Liquid stool can slip round a hard mass.", "faecalincontinence", "impaction"],
 ["A person with cirrhosis has heavy rectal bleeding. Think of", ["Anorectal varices", "Pruritus ani", "Anal stenosis", "Simple fissure"], "Portal pressure pushes blood into side veins in the rectum.", "anorectalvarices", "portal"],
+["What is done in a fundoplication?", ["The top of the stomach is wrapped round the lower oesophagus", "The gallbladder is removed", "The stomach is removed", "A stoma is made"], "The wrap strengthens the closing ring so acid flows back less.", "gord", "wrapped around the lower oesophagus"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
