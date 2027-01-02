@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Urinary quiz | OmnasiAtlas</title><link rel="stylesheet" href="style.css">
+<style>
+button{display:block;width:100%;text-align:left;font:inherit;color:#000;background:#f6f8e8;border:2px solid #000;border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer}
+button:disabled{cursor:default;color:#000}
+button.right{background:#9fd07a;font-weight:bold}
+button.wrong{background:#f2b8a8}
+.coach{display:flex;gap:12px;align-items:center}
+.coach img{width:80px;flex:none}
+.bar{height:10px;background:#f6f8e8;border-radius:10px;overflow:hidden}
+.bar div{height:100%;background:#3f5a1d}
+</style></head><body>
+<p><a href="index.html#test">← Test Yourself</a></p>
+<h1>Urinary quiz</h1>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 69. Take your time.</p></div>
+<p>Tap a dotted word to see what it means.</p>
+<div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
+<script src="words.js"></script>
+<script>
+// question, four options (the FIRST is the right one; they are shuffled on screen), why, page to revise, words to jump to
+const Q=[
+["What is the filtering unit of the kidney?", ["Nephron", "Alveolus", "Villus", "Neuron"], "Each kidney has about a million nephrons, each with a filter and a tube that adjusts what leaves.", "urinary", "nephron"],
+["Why should healthy urine have no protein or blood cells?", ["They are too large to pass the filter", "The bladder digests them", "The liver removes them from urine", "They dissolve in water"], "The filter lets water and small molecules through only. Finding protein or blood means the filter or tract is damaged.", "urinary", "too large to pass"],
+["Where is most water and all glucose taken back?", ["Proximal tubule", "Bladder", "Ureter", "Urethra"], "The proximal tubule reclaims most of what was filtered, including glucose. Glucose in urine suggests very high blood sugar.", "urinary", "proximal tubule"],
+["Why do women get more bladder infections?", ["Short urethra close to the anus", "Larger bladder", "Two urethras", "More filtering"], "Germs from the bowel have a short distance to climb.", "urinary", "female urethra is short"],
+["Failing kidneys cause anaemia because they make too little", ["Erythropoietin", "Insulin", "Bile", "Thyroxine"], "Erythropoietin tells bone marrow to make red cells.", "urinary", "erythropoietin"],
+["Almost no urine is called", ["Anuria", "Nocturia", "Dysuria", "Frequency"], "An means without and uria means urine. Dysuria is painful passing.", "urinary", "anuria"],
+["The commonest cause of bladder infection is", ["Escherichia coli", "Vibrio cholerae", "Plasmodium", "Mycobacterium leprae"], "It lives in the bowel and climbs the urethra.", "cystitis", "escherichia coli"],
+["When should the urine culture be taken?", ["Before the first antibiotic dose", "After the course", "Only if the fever ends", "A week later"], "Antibiotic kills germs quickly, so a later sample can look clean and mislead.", "cystitis", "before the first dose"],
+["Which medicine suits a bladder infection but not a kidney infection?", ["Nitrofurantoin", "Ceftriaxone", "Ciprofloxacin", "Cefixime"], "Nitrofurantoin concentrates in urine but reaches kidney tissue and blood poorly.", "cystitis", "not for kidney infection"],
+["Fever and flank pain with urine symptoms suggest", ["Kidney infection", "Simple cystitis", "Prostate enlargement", "Stress incontinence"], "The infection has moved up. It needs culture, longer treatment and watching for sepsis.", "pyelonephritis", "fever plus flank pain"],
+["How long is a kidney infection usually treated?", ["7 to 14 days", "1 day", "3 months", "2 years"], "The kidney is deep tissue. Stopping early lets germs return.", "pyelonephritis", "7 to 14 days"],
+["A kidney infection behind a blocked ureter needs", ["Urgent drainage as well as antibiotic", "Antibiotic only", "More water only", "Rest only"], "Antibiotic cannot clear trapped pus. Drain first or alongside.", "pyelonephritis", "behind a block"],
+["How does urinary schistosomiasis enter the body?", ["Through the skin in fresh water", "Through mosquito bites", "By eating pork", "By coughing"], "Larvae released by snails pierce the skin during swimming, fishing or farming.", "urinaryschisto", "enter through the skin"],
+["The usual medicine for schistosomiasis is", ["Praziquantel", "Albendazole", "Metformin", "Furosemide"], "Praziquantel 40 mg per kg kills the adult worms.", "urinaryschisto", "praziquantel 40"],
+["Blood at the end of passing urine in a child who swims in a dam suggests", ["Schistosomiasis", "Gallstones", "Appendicitis", "Gout"], "Eggs damage the bladder base, which squeezes last, so blood shows at the end.", "urinaryschisto", "terminal blood"],
+["Typical kidney stone pain", ["Moves from loin to groin in waves", "Stays in the right shoulder", "Is only in the feet", "Eases only with food"], "The ureter squeezes the stone, and its nerves are shared with the groin.", "kidneystones", "loin to groin"],
+["The commonest kidney stone contains", ["Calcium", "Cystine", "Bilirubin", "Cholesterol"], "About 8 in 10 stones contain calcium.", "kidneystones", "calcium"],
+["To prevent stones, a patient should usually", ["Drink enough to pass over 2 litres of urine", "Cut out all calcium", "Drink very little", "Eat more salt"], "Dilute urine stops crystals forming. Cutting calcium can raise risk.", "kidneystones", "2 litres"],
+["Why strain the urine of a patient with a stone?", ["To catch the stone for analysis", "To measure sugar", "To treat infection", "To stop pain"], "Knowing the stone type guides prevention.", "kidneystones", "strain all urine"],
+["Nephrotic syndrome has swelling mainly because", ["Albumin is lost in urine", "Too much albumin is made", "The heart stops", "The bladder is blocked"], "Albumin holds water inside vessels. When lost, water moves into tissues.", "nephrotic", "blood albumin falls"],
+["Adult nephrotic protein loss is at least", ["3.5 g a day", "3.5 mg a week", "35 g a week only", "0.1 g a day"], "This heavy loss defines the syndrome, with low albumin and swelling.", "nephrotic", "3.5 g"],
+["Why can nephrotic syndrome cause clots?", ["Natural anti-clotting proteins are lost", "Platelets vanish", "Blood becomes thin", "The liver stops"], "Protective proteins leak out with albumin, so blood clots more easily.", "nephrotic", "clots"],
+["A patient on long-term prednisolone should", ["Never stop it suddenly", "Stop when swelling goes", "Double it if well", "Take it only with fever"], "The body's own steroid is suppressed. Sudden stopping can cause collapse.", "nephrotic", "never stop suddenly"],
+["Cola-coloured urine 2 weeks after a sore throat suggests", ["Glomerulonephritis", "Stones", "Cystitis", "Prostatitis"], "Immune complexes after streptococcus inflame the filters, and red cells leak.", "glomerulonephritis", "sore throat"],
+["A key urine finding in glomerular bleeding is", ["Red cell casts", "Sperm", "Fat globules only", "Pollen"], "Casts are moulded inside the tubules, so they show the blood came from the kidney.", "glomerulonephritis", "red cell casts"],
+["Why is blood pressure high in glomerulonephritis?", ["Salt and water are retained", "Too much urine is passed", "Blood is lost", "Potassium is low"], "Filtering falls, so salt and water stay and fill the vessels.", "glomerulonephritis", "salt and water"],
+["Chronic kidney disease means the problem has lasted more than", ["3 months", "3 days", "3 weeks", "3 years"], "Shorter changes may be acute and reversible.", "ckd", "3 months"],
+["Kidney failure stage 5 means a filtration rate below", ["15", "60", "90", "45"], "Below 15 the kidneys cannot keep the body stable and dialysis or transplant is considered.", "ckd", "below 15"],
+["Two common causes of chronic kidney disease are", ["Diabetes and high blood pressure", "Cholera and measles", "Fractures and burns", "Asthma and eczema"], "Both damage the tiny filter vessels over years.", "ckd", "diabetes, high blood pressure"],
+["Why avoid blood pressure cuffs on a fistula arm?", ["It can clot the fistula", "It raises sugar", "It causes fever", "It hides anaemia"], "The fistula is the lifeline for dialysis. Feel for its buzz daily.", "ckd", "fistula arm"],
+["Which pair must never be given together in kidney disease?", ["Enzyme inhibitor and receptor blocker", "Iron and vitamin D", "Insulin and diet", "Water and salt"], "Together they raise the risk of high potassium and kidney injury.", "ckd", "never both"],
+["An older man with weak stream and night urination most likely has", ["Enlarged prostate", "Glomerulonephritis", "Pinworm", "Gallstones"], "The gland surrounds the urethra and narrows it as it grows.", "bph", "weak stream"],
+["Which drug relaxes the bladder neck quickly?", ["Tamsulosin", "Finasteride", "Furosemide", "Insulin"], "Tamsulosin relaxes muscle. Finasteride shrinks the gland but takes months.", "bph", "tamsulosin"],
+["After prostate surgery, why run bladder washout?", ["To stop clots blocking the catheter", "To feed the bladder", "To lower fever", "To measure sugar"], "Bleeding can form clots. Subtract washout from output.", "bph", "washout"],
+["A hard irregular prostate suggests", ["Cancer", "Normal ageing", "Cystitis", "Stones"], "Simple enlargement feels smooth. Refer for further tests.", "bph", "hard"],
+["Why not massage the prostate in acute prostatitis?", ["It can push germs into the blood", "It stops urine for ever", "It lowers pressure", "It is painless"], "Pressing an infected gland can cause sepsis.", "prostatitis", "massage"],
+["Why is prostatitis treated for weeks?", ["Medicines enter the gland poorly", "Germs are viruses", "The kidneys are gone", "Fever is normal"], "Short courses often fail and the infection returns.", "prostatitis", "enter it poorly"],
+["Leaking on coughing or lifting is", ["Stress incontinence", "Urge incontinence", "Overflow incontinence", "Retention"], "The pelvic floor is weak and pressure pushes urine out.", "incontinence", "stress"],
+["Continuous leaking after a long obstructed labour suggests", ["Fistula", "Stones", "Nephrotic syndrome", "Cystitis"], "Pressure can create a hole between bladder and vagina. Refer for repair.", "incontinence", "fistula"],
+["The first treatment for stress incontinence is", ["Pelvic floor exercises", "Dialysis", "Steroids", "Long-term catheter"], "Stronger muscles hold the urethra closed.", "incontinence", "pelvic floor exercises"],
+["Painless blood in urine in an older smoker needs", ["Investigation for bladder cancer", "Reassurance only", "Antibiotic and no follow up", "More salt"], "Tumours bleed without pain. A camera test is needed.", "urinarycancer", "painless"],
+["A belly mass in a young child that should not be pressed repeatedly may be", ["Wilms tumour", "Hernia of the groin", "Full stomach", "Appendicitis"], "Handling can rupture the tumour and spread cells.", "urinarycancer", "wilms"],
+["Polycystic kidney disease in adults is usually", ["Inherited from one affected parent", "Caught from water", "Caused by cold weather", "Caused by lifting"], "The common adult form is dominant, so each child has a one in two chance.", "polycystic", "one affected parent"],
+["A sudden very severe headache in polycystic disease may mean", ["A burst brain vessel", "Hunger", "A stone", "Simple cold"], "These patients can have weak brain arteries. It is an emergency.", "polycystic", "headache"],
+["The most important way to prevent catheter infection is", ["Avoid or remove catheters early", "Change the bag hourly", "Give antibiotics to all", "Disconnect to empty"], "Each catheter day adds risk.", "cauti", "remove early"],
+["Where should the drainage bag be?", ["Below the bladder and off the floor", "Above the bladder", "On the bed beside the chest", "On the floor"], "Gravity stops urine running back, and the floor carries germs.", "cauti", "below bladder"],
+["Germs in catheter urine with no symptoms usually", ["Need no antibiotic", "Need dialysis", "Need surgery", "Need steroids"], "Treating them breeds resistance without benefit.", "cauti", "usually not treated"],
+["Dehydration from diarrhoea causing low urine is which type of kidney injury?", ["Before the kidney", "In the kidney", "After the kidney", "Chronic"], "Too little blood reaches the filters. Early fluid reverses it.", "aki", "too little blood"],
+["A blocked prostate causes which type of kidney injury?", ["After the kidney", "Before the kidney", "In the kidney", "None"], "Urine backs up and raises pressure into the kidneys.", "aki", "blocked outflow"],
+["Which is a reason for dialysis?", ["High potassium not responding to treatment", "Mild thirst", "One cloudy sample", "Stress leak"], "Dialysis removes potassium, acid, water and waste when medicines fail.", "aki", "dialysis:"],
+["Which is the earliest typical heart trace change of high potassium?", ["Tall peaked T waves", "Absent P waves from birth", "Small U waves", "Long pauses after food"], "Peaked T waves come first, then wide QRS and collapse.", "hyperkalaemia", "peaked t waves"],
+["Which drug protects the heart first in severe high potassium?", ["Calcium gluconate", "Insulin", "Salbutamol", "Furosemide"], "Calcium steadies heart cells within minutes but does not lower potassium.", "hyperkalaemia", "protects the heart"],
+["Why give glucose with insulin?", ["To prevent low blood sugar", "To raise potassium", "To kill germs", "To stop vomiting"], "Insulin drives sugar and potassium into cells, so glucose covers the sugar fall.", "hyperkalaemia", "prevent low sugar"],
+["A man cannot pass urine and has blood at the tip of the urethra after pelvic injury. You should", ["Not insert a urethral catheter", "Force a catheter in", "Give more water only", "Send him home"], "The urethra may be torn. A trained person may place a catheter above the pubic bone.", "retention", "urethral blood"],
+["What should you record after draining a full bladder?", ["The volume drained", "Hair colour", "Height only", "Shoe size"], "Volume confirms retention and guides watching for large urine loss.", "retention", "drained volume"],
+["In urosepsis, antibiotic should be given within", ["1 hour", "1 day", "1 week", "12 hours"], "Each hour of delay raises the risk of death. Take cultures first without delaying.", "urosepsis", "within 1 hour"],
+["First nursing action for a breathless kidney patient with frothy sputum is to", ["Sit them upright and give oxygen", "Lay them flat", "Give a large drink", "Ask them to walk"], "Upright position moves fluid to the lung bases and reduces blood returning to the lungs.", "kidneyoedema", "sit"],
+["Which quick daily measure best shows fluid gain?", ["Weight", "Height", "Pulse oximetry at rest only", "Temperature"], "One kilogram gained is roughly one litre of fluid.", "kidneyoedema", "weigh"],
+["A dialysis patient with lung fluid that does not respond to furosemide needs", ["Urgent dialysis", "More fluid", "Antibiotic only", "Bed rest only"], "Damaged kidneys may not respond to water tablets.", "kidneyoedema", "dialysis"],
+["Nocturia means", ["Waking at night to pass urine", "Pain on passing urine", "Blood in urine", "No urine"], "Noct means night.", "urinary", "nocturia"],
+["Which hormone saves water in the collecting duct?", ["Antidiuretic hormone", "Insulin", "Glucagon", "Adrenaline"], "It makes the duct let water back, so urine becomes concentrated.", "urinary", "antidiuretic"],
+["Aldosterone makes the kidney keep sodium and pass out", ["Potassium", "Glucose", "Protein", "Red cells"], "So medicines blocking it can raise blood potassium.", "urinary", "aldosterone"],
+["A puffy face with frothy urine in a child suggests", ["Nephrotic syndrome", "Appendicitis", "Cholera", "Gastritis"], "Protein loss causes froth and swelling, often round the eyes in the morning.", "nephrotic", "frothy"],
+["Why review medicine doses in kidney disease?", ["Many drugs build up when not cleared", "Drugs stop working at night", "Tablets cause swelling only", "Patients forget names"], "Kidneys remove many medicines. Reduced function raises levels.", "ckd", "review all medicines"],
+["Which painkillers should be used with care in kidney disease?", ["Anti-inflammatory painkillers", "All creams", "Vitamin tablets", "Oral rehydration salts"], "They reduce blood flow to the filters and can injure the kidney.", "ckd", "anti-inflammatory"],
+["For a stone with fever, the patient needs", ["Urgent referral and drainage", "Only strong tea", "Wait a month", "Pelvic exercises"], "Infected blocked urine can become sepsis in hours.", "kidneystones", "fever with"],
+["A protein intake for nephrotic syndrome should be", ["Normal, not high", "Very high", "None", "Only from soda"], "Very high protein can worsen the leak.", "nephrotic", "normal protein"],
+["Which test checks how well kidneys filter?", ["Creatinine with estimated filtration rate", "Bilirubin", "Amylase", "Clotting time"], "Creatinine rises as filtering falls.", "ckd", "estimated filtration"],
+["After recovery from acute kidney injury, follow up at", ["3 months", "10 years", "Never", "1 day only"], "Some people are left with chronic disease.", "aki", "3 months"],
+];
+const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
+let n,score,missed,order;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+// What this phone has seen: {question: {n: times answered, miss: true if last answer was wrong}}
+const KEY='oa-quiz-urinary',ROUND=20;
+let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function remember(q,ok){seen[q]={n:((seen[q]||{}).n||0)+1,miss:!ok};try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}
+// Never-seen first (newest first), then ones you got wrong, then the least practised
+const rank=r=>{const h=seen[r[0]];if(!h)return 0;return h.miss?2:2+h.n};
+function start(){order=shuffle(shuffle(Q).sort((a,b)=>rank(a)-rank(b)).slice(0,ROUND));n=score=0;missed=[];show()}
+function show(){
+  box.textContent='';bunny.src='bunny.webp';
+  if(n===order.length)return end();
+  const [q,opts,why,pg,find]=order[n];
+  say.textContent='You can do this.';
+  const bar=el('div','','bar'),fill=el('div');fill.style.width=(n/order.length*100)+'%';bar.appendChild(fill);
+  box.append(el('p','Question '+(n+1)+' of '+order.length),bar);
+  const h=el('h3',q);box.appendChild(h);oaMark(h);
+  const buttons=shuffle(opts).map(o=>{const b=el('button',o);box.appendChild(b);return b});
+  buttons.forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===opts[0];remember(q,ok);
+    buttons.forEach(x=>{x.disabled=true;if(x.textContent===opts[0]){x.classList.add('right');x.textContent+=' ✓'}});
+    if(ok){score++;say.textContent='Well done!'}else{b.classList.add('wrong');b.textContent+=' ✗';missed.push(order[n]);say.textContent='Good try. Read why, then carry on.';bunny.src='bunny-black.webp'}
+    const c=el('div','','card');const wp=el('p',why);c.appendChild(wp);oaMark(wp);
+    const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);a.target='_blank';c.appendChild(a);
+    const next=el('button',n+1===order.length?'See my score':'Continue');next.onclick=()=>{n++;show();scrollTo(0,0)};
+    box.append(c,next);next.scrollIntoView({block:'nearest'});
+  });
+}
+function end(){
+  say.textContent=score>=16?'Excellent work!':score>=10?'Nice effort. You are getting there.':'Every try shows you what to revise.';
+  box.appendChild(el('h2','You scored '+score+' of '+order.length));
+  if(missed.length){
+    box.appendChild(el('h3','Revise these'));
+    missed.forEach(([q,opts,why,pg,find])=>{const c=el('div','','card');c.style.marginBottom='10px';c.append(el('b',q),el('p','Answer: '+opts[0]+'. '+why));const a=el('a','Read this part in the notes');a.href=pg+'.html#find='+encodeURIComponent(find);c.appendChild(a);box.appendChild(c);oaMark(c)});
+  }
+  const done=Q.filter(r=>seen[r[0]]).length;
+  box.appendChild(el('p','You have tried '+done+' of '+Q.length+' questions on this phone.'));
+  const again=el('button','Next round');again.onclick=start;box.appendChild(again);
+}
+start();
+</script>
+<script src="flag.js"></script>
+</body></html>

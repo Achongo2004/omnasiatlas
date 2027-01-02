@@ -229,7 +229,26 @@
     'strangulated': 'Trapped so tightly that the blood supply is cut off.',
     'perforation': 'A hole through the wall of an organ.',
     'paracetamol': 'A common medicine for pain and fever.',
-    'guarding': 'Tummy muscles tightening to protect a sore area.'
+    'guarding': 'Tummy muscles tightening to protect a sore area.',
+    'nephron': 'One tiny filtering unit of the kidney.',
+    'glomerulus': 'The tuft of tiny vessels that filters blood.',
+    'antidiuretic hormone': 'A hormone that makes the kidney save water.',
+    'aldosterone': 'A hormone that saves sodium and passes out potassium.',
+    'anuria': 'Almost no urine.',
+    'oliguria': 'Very little urine.',
+    'nocturia': 'Waking at night to pass urine.',
+    'dysuria': 'Pain on passing urine.',
+    'haematuria': 'Blood in urine.',
+    'proteinuria': 'Protein in urine.',
+    'creatinine': 'A muscle waste in blood that rises when kidneys filter poorly.',
+    'dialysis': 'A treatment that cleans the blood when kidneys cannot.',
+    'fistula': 'An abnormal or surgically made joining between two body tubes or organs.',
+    'ureter': 'The tube from kidney to bladder.',
+    'urethra': 'The tube from bladder to outside.',
+    'prostate': 'A male gland around the urethra below the bladder.',
+    'casts': 'Tiny moulds of cells formed inside kidney tubules, seen under a microscope.',
+    'pelvic floor': 'Muscles that support the bladder and help hold urine.',
+    'potassium': 'A blood salt that controls heart rhythm.'
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {
