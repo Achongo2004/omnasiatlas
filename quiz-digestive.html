@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 93. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 96. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -112,6 +112,9 @@ const Q=[
 ["Sudden abdominal pain far worse than the examination findings suggests", ["Ischaemic bowel", "Constipation", "Irritable bowel", "Reflux"], "Bowel can be dying before the abdomen turns rigid.", "bowelischaemia", "out of proportion"],
 ["A woman of childbearing age with an acute abdomen must have", ["A pregnancy test", "An enema", "A laxative", "A barium meal"], "Ectopic pregnancy must be excluded early.", "acuteabdomen", "Ectopic pregnancy"],
 ["A tender right lower abdominal lump several days after the onset of appendicitis is often managed first with", ["Antibiotics and close observation", "Enema", "Massage of the lump", "A high-fibre diet at once"], "The mass is walled off; escalate if pulse, fever or size rise.", "appendicitis", "mark the lump"],
+["Charcot's triad of fever, jaundice and right upper pain suggests", ["Acute cholangitis", "Appendicitis", "Gastritis", "Proctitis"], "An infected blocked bile duct.", "cholangitis", "Charcot"],
+["A baby still jaundiced after 2 weeks with pale stool needs", ["Urgent direct bilirubin test and referral", "Reassurance only", "Sunlight at home", "Stopping breast milk"], "Biliary atresia must not be missed.", "biliaryatresia", "2 weeks"],
+["Which is a risk for hydatid disease?", ["Close contact with infected dogs and livestock", "Smoking", "Low fibre diet", "Tight clothing"], "Dogs pass the tapeworm eggs.", "liverabscess", "dogs"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
