@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 76. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 81. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -56,7 +56,7 @@ const Q=[
 ["Which is NOT typical of irritable bowel syndrome?", ["Blood in the stool", "Bloating", "Pain eased by passing stool", "Worse with stress"], "Blood, weight loss or anaemia point to another disease and need investigation.", "ibs", "red flags are not"],
 ["Crohn disease differs from ulcerative colitis because it can", ["Affect any part of the gut in patches", "Only affect the rectum", "Never go deep", "Be caused by worms"], "Crohn is patchy and goes through the wall. Colitis is continuous from the rectum and stays in the lining.", "ibd", "patches anywhere"],
 ["Long-term prednisolone must be stopped by", ["Slowly reducing the dose", "Stopping at once", "Doubling then stopping", "Switching to antacid"], "The body stops making its own steroid while on tablets. Sudden stopping can cause collapse.", "ibd", "never stop steroids"],
-["Pain on passing stool with a little bright blood suggests", ["Anal fissure", "Gallstones", "Appendicitis", "Hepatitis"], "A tear in the richly nerved lining hurts sharply and the muscle spasms. Soft stool lets it heal.", "haemorrhoids", "tear causing sharp pain"],
+["Pain on passing stool with a little bright blood suggests", ["Anal fissure", "Gallstones", "Appendicitis", "Hepatitis"], "A tear in the richly nerved lining hurts sharply and the muscle spasms. Soft stool lets it heal.", "analfissure", "sharp tearing pain"],
 ["A hernia that is hard, painful and cannot go back is", ["Strangulated until proved otherwise", "Normal", "Cured", "A lymph node"], "The loop is trapped and losing its blood supply. Do not force it back. Send to surgery.", "hernia", "strangulat"],
 ["Most bowel cancers begin as", ["A polyp", "An ulcer in the mouth", "A gallstone", "A worm"], "A polyp changes slowly over years. Removing it prevents cancer.", "bowelcancer", "polyp"],
 ["Iron-lack anaemia in an older man should lead to", ["Investigation of the gut", "Only iron and no tests", "A chest X-ray only", "No action"], "Slow hidden bleeding from a stomach or bowel cancer is a common cause. Treating the number alone misses it.", "bowelcancer", "iron-lack anaemia"],
@@ -95,6 +95,11 @@ const Q=[
 ["Why is a stomach tube used in intestinal obstruction?", ["To take off fluid and gas above the block", "To feed the patient", "To give laxatives", "To measure sugar"], "Emptying above the block lowers pressure, eases vomiting and protects the lungs.", "intestinalobstruction", "tube"],
 ["Which is an early sign of liver failure worth reporting at once?", ["New confusion or odd behaviour", "Hunger", "A mild headache only", "Dry hair"], "Ammonia affects the brain early. Confusion with jaundice is an emergency.", "liverfailure", "confusion"],
 ["Why does sugar cause tooth decay?", ["Germs turn it into acid", "It melts the tooth directly", "It stops saliva forever", "It blocks the gum"], "Germs in plaque make acid from sugar and the acid dissolves the tooth.", "oraldisorders", "make acid"],
+["Which internal haemorrhoid must be pushed back by hand?", ["Grade 3", "Grade 1", "Grade 2", "External"], "Grade 3 comes out and needs pushing back; grade 4 will not go back.", "haemorrhoids", "must be pushed back"],
+["What is the main treatment for an anorectal abscess?", ["Incision and drainage", "Antibiotics alone", "Laxatives", "Banding"], "Antibiotics do not reach well into pus, so it must be drained.", "anorectalabscess", "drainage"],
+["Circular rings of tissue coming out of the anus suggest", ["Full thickness rectal prolapse", "Anal fissure", "Pruritus ani", "Anal stenosis"], "The whole bowel wall slides out, giving rings. Piles give separate lumps.", "rectalprolapse", "circular rings"],
+["Which must be excluded before treating watery leakage as diarrhoea in an older person?", ["Faecal impaction", "Threadworms", "Anal fissure", "Haemorrhoids"], "Liquid stool can slip round a hard mass.", "faecalincontinence", "impaction"],
+["A person with cirrhosis has heavy rectal bleeding. Think of", ["Anorectal varices", "Pruritus ani", "Anal stenosis", "Simple fissure"], "Portal pressure pushes blood into side veins in the rectum.", "anorectalvarices", "portal"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
