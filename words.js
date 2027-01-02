@@ -1,6 +1,19 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"stellate cells":"Resting cells in the liver that, when injured again and again, make scar.",
+"collagen":"The tough protein that scar is made of.",
+"nodules":"Small round lumps of regrowing cells.",
+"unconjugated":"Bilirubin not yet processed by the liver. It does not dissolve in water.",
+"conjugated":"Bilirubin processed by the liver so that it dissolves in water and can leave in bile.",
+"glucuronic acid":"A substance the liver attaches to bilirubin so that it dissolves in water.",
+"kernicterus":"Brain damage in a baby from very high bilirubin.",
+"capsule":"The thin covering round an organ. Stretching it hurts.",
+"charcot triad":"Fever, jaundice and right upper pain together, a sign of cholangitis.",
+"reynolds pentad":"The Charcot triad plus confusion and low blood pressure.",
+"kasai operation":"Surgery joining a loop of bowel to the liver so a baby's bile can drain.",
+"capillary refill":"Press the skin until pale, let go, and time how fast the colour returns.",
+"murphy sign":"Pain that stops a breath in when pressing under the right ribs.",
 "loin to groin colic":"Cramping pain that comes in waves from the side of the back down to the groin, typical of a kidney stone.",
 "colic":"Pain that comes and goes in waves as a hollow tube squeezes.",
 "loin":"The side of the back between the ribs and the hip.",

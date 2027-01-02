@@ -463,7 +463,21 @@
     "C-reactive protein": "A blood marker that rises with inflammation.",
     "aseptic": "Done so that no germs are introduced.",
     "bowel sounds": "Gurgles heard with a stethoscope as the gut moves.",
-    "hyponatraemia": "Low sodium in the blood."
+    "hyponatraemia": "Low sodium in the blood.",
+    "stellate cells": "Resting cells in the liver that, when injured again and again, make scar.",
+    "collagen": "The tough protein that scar is made of.",
+    "nodules": "Small round lumps of regrowing cells.",
+    "unconjugated": "Bilirubin not yet processed by the liver. It does not dissolve in water.",
+    "conjugated": "Bilirubin processed by the liver so that it dissolves in water and can leave in bile.",
+    "glucuronic acid": "A substance the liver attaches to bilirubin so that it dissolves in water.",
+    "kernicterus": "Brain damage in a baby from very high bilirubin.",
+    "capsule": "The thin covering round an organ. Stretching it hurts.",
+    "inr": "A blood test of how long blood takes to clot. Higher means slower.",
+    "charcot triad": "Fever, jaundice and right upper pain together, a sign of cholangitis.",
+    "reynolds pentad": "The Charcot triad plus confusion and low blood pressure.",
+    "kasai operation": "Surgery joining a loop of bowel to the liver so a baby's bile can drain.",
+    "capillary refill": "Press the skin until pale, let go, and time how fast the colour returns.",
+    "murphy sign": "Pain that stops a breath in when pressing under the right ribs."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {
