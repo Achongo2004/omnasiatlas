@@ -1,6 +1,23 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"tubule":"A fine tube in the kidney where water and salts are taken back.",
+"polyuria":"Passing large amounts of urine.",
+"uraemia":"Illness from waste that failing kidneys keep in the blood.",
+"hydronephrosis":"Swelling of a kidney because urine cannot drain.",
+"micturition":"The act of passing urine.",
+"haemodialysis":"Dialysis that cleans the blood through a machine.",
+"oedema":"Swelling from fluid in the tissues.",
+"diuretic":"A medicine that makes the body pass more urine.",
+"pyelonephritis":"Infection of the kidney.",
+"cystitis":"Inflammation of the bladder.",
+"glomerulonephritis":"Inflammation of the kidney filters.",
+"hyperkalaemia":"Too much potassium in the blood.",
+"stent":"A small tube placed inside a passage to keep it open.",
+"nephrostomy":"A tube through the back that drains urine straight from the kidney.",
+"incontinence":"Leaking urine or stool without control.",
+"lithotripsy":"Breaking a stone into pieces with shock waves or a laser.",
+"pericardial rub":"A scratching heart sound from an inflamed sac round the heart.",
 "achalasia":"The lower food pipe does not relax, so food sticks.",
 "atresia":"A tube in the body that is closed or missing from birth.",
 "volvulus":"A twist of the stomach or bowel.",
