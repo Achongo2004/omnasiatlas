@@ -449,7 +449,21 @@
     "pericarditis": "Inflammation of the sac round the heart.",
     "diuresis": "Passing a large amount of urine.",
     "vasopressor": "A medicine that raises blood pressure by narrowing vessels.",
-    "disequilibrium": "Headache and confusion when dialysis changes the blood too fast."
+    "disequilibrium": "Headache and confusion when dialysis changes the blood too fast.",
+    "loin to groin colic": "Cramping pain that comes in waves from the side of the back down to the groin, typical of a kidney stone.",
+    "colic": "Pain that comes and goes in waves as a hollow tube squeezes.",
+    "loin, loins": "The side of the back between the ribs and the hip.",
+    "appendix mass": "A lump made when fat and bowel wrap round an inflamed appendix to contain it.",
+    "paralytic ileus, ileus": "The bowel stops moving for a time, often from inflammation or surgery.",
+    "rebound tenderness": "Pain when a pressing hand is suddenly lifted, a sign of an inflamed lining.",
+    "ectopic pregnancy": "A pregnancy growing outside the womb, usually in a tube; it can burst and bleed.",
+    "wound infection": "Germs multiplying in a cut, with redness, heat, swelling or pus.",
+    "bowel obstruction": "A blockage that stops gut contents passing.",
+    "hernia": "Part of an organ pushing through a weak spot in the muscle.",
+    "C-reactive protein": "A blood marker that rises with inflammation.",
+    "aseptic": "Done so that no germs are introduced.",
+    "bowel sounds": "Gurgles heard with a stethoscope as the gut moves.",
+    "hyponatraemia": "Low sodium in the blood."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

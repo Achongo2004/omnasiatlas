@@ -1,6 +1,22 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"loin to groin colic":"Cramping pain that comes in waves from the side of the back down to the groin, typical of a kidney stone.",
+"colic":"Pain that comes and goes in waves as a hollow tube squeezes.",
+"loin":"The side of the back between the ribs and the hip.",
+"loins":"The side of the back between the ribs and the hip.",
+"abscesses":"A walled-off pocket of pus, formed as the body tries to trap an infection.",
+"appendix mass":"A lump made when fat and bowel wrap round an inflamed appendix to contain it.",
+"paralytic ileus":"The bowel stops moving for a time, often from inflammation or surgery.",
+"rebound tenderness":"Pain when a pressing hand is suddenly lifted, a sign of an inflamed lining.",
+"ectopic pregnancy":"A pregnancy growing outside the womb, usually in a tube; it can burst and bleed.",
+"wound infection":"Germs multiplying in a cut, with redness, heat, swelling or pus.",
+"bowel obstruction":"A blockage that stops gut contents passing.",
+"hernia":"Part of an organ pushing through a weak spot in the muscle.",
+"C-reactive protein":"A blood marker that rises with inflammation.",
+"aseptic":"Done so that no germs are introduced.",
+"bowel sounds":"Gurgles heard with a stethoscope as the gut moves.",
+"hyponatraemia":"Low sodium in the blood.",
 "rehydration":"Replacing lost water and salts.",
 "toxin":"A poison, for example one made by germs.",
 "norovirus":"A very catching virus that causes vomiting and diarrhoea.",
