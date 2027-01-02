@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Cardiovascular quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 102. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 114. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -120,7 +120,19 @@ const Q=[
 ["Why must the defibrillator be on sync for cardioversion?", ["To avoid causing fibrillation", "To save the battery for later", "To make the shock feel painless", "To record the blood pressure"], "An unsynchronised shock can land on the recovery phase of the beat.", "heartprocedures", "unsynchronised"],
 ["After a groin puncture for a stent, the patient has back pain and low pressure. What do you suspect?", ["Hidden bleeding behind the belly", "A normal effect of lying still", "Muscle cramp from the procedure", "A reaction to the food eaten after the procedure"], "Blood can collect behind the abdomen without being seen at the groin.", "heartprocedures", "hidden bleeding"],
 ["Which valve type usually needs warfarin for life?", ["Mechanical", "Tissue", "Repaired own", "Balloon stretched"], "Clots form easily on mechanical surfaces.", "heartoperations", "Warfarin for life"],
-["Chest drain output after heart surgery suddenly stops and pressure falls. What is the worry?", ["Tamponade from trapped blood", "The wound has fully healed", "The patient is well hydrated", "The drain is no longer needed"], "A blocked drain lets blood collect around the heart.", "heartoperations", "suddenly stops"]
+["Chest drain output after heart surgery suddenly stops and pressure falls. What is the worry?", ["Tamponade from trapped blood", "The wound has fully healed", "The patient is well hydrated", "The drain is no longer needed"], "A blocked drain lets blood collect around the heart.", "heartoperations", "suddenly stops"],
+["A man's pressure is 210/125 and he is newly confused. What makes this an emergency?", ["Signs of organ damage", "The top number alone", "He missed one clinic visit", "He feels tired after work"], "Damage to an organ, such as the brain, separates emergency from urgency.", "hypertensivecrisis", "organ damage"],
+["Why is blood pressure not brought to normal within minutes in a hypertensive emergency?", ["The brain may lose blood flow", "The medicines would stop working", "The kidneys would grow larger", "The pulse would become regular"], "Organs used to high pressure can be starved if it falls too fast.", "hypertensivecrisis", "too fast"],
+["A leg is suddenly pale, cold and pulseless. What is the first action?", ["Call the vascular surgeon now", "Place a hot water bottle on it", "Raise it high on several pillows", "Massage the calf until warm"], "Muscle dies within hours without blood.", "limbischaemia", "surgeon"],
+["Why is a calf with a suspected clot not massaged?", ["The clot may break loose", "It makes the skin turn pale", "It lowers the blood sugar", "It blocks the arteries fully"], "A loose clot can travel to the lungs.", "dvt", "massage"],
+["What must be checked before compression bandaging a leg ulcer?", ["The blood supply in the arteries", "The colour of the other arm veins", "The weight of the patient's shoes", "The temperature of the room air"], "Compression can cut off a poor arterial supply.", "venousulcer", "arteries"],
+["An ankle brachial index of 0.9 or less suggests what?", ["Narrowed leg arteries", "Healthy leg circulation", "A clot in a deep vein", "Failing vein valves"], "Ankle pressure lower than arm pressure points to artery disease.", "vesselprocedures", "0.9 or less"],
+["Which standing blood pressure change is significant?", ["Top number falls by 20 or more", "Top number rises by 5 or thereabouts", "Pulse stays exactly the same", "Bottom number falls by 2 only"], "A fall of 20 systolic or 10 diastolic counts.", "vesselprocedures", "20 or more"],
+["Why should a stump not rest raised on pillows for long after a leg amputation?", ["The hip can become stiffly bent", "The wound will heal too quickly", "The other leg will lose pulses", "The blood pressure will soar"], "A bent hip stops an artificial leg from fitting.", "vesseloperations", "bent, stiff hip"],
+["In early blood loss, which change usually appears before blood pressure falls?", ["A fast pulse and restlessness", "A slow pulse with a long deep sleep", "A high temperature and rash", "A large rise in urine output"], "The body compensates by speeding the heart.", "hypovolaemic", "restlessness"],
+["Which medicine comes first in anaphylaxis?", ["Adrenaline into the thigh muscle", "An antihistamine tablet by mouth", "A steroid injection into a vein", "A painkiller for the chest"], "Adrenaline opens airways and tightens vessels.", "anaphylaxis", "outer"],
+["Why is a large fluid bolus risky in cardiogenic shock?", ["The lungs may flood further", "The blood will clot at once", "The heart rate will stop rising", "The kidneys will be protected"], "A failing pump cannot move extra fluid.", "cardiogenic", "flood"],
+["An older patient is newly confused and breathing fast but has no fever. What should you think of?", ["Possible sepsis", "Normal ageing only", "A simple cold", "Poor sleep alone"], "Older people may not develop fever with serious infection.", "septic", "may not have fever"]
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;

@@ -512,7 +512,15 @@
     "myxoma": "A soft, non-cancer growth, usually inside a heart chamber.",
     "valvotomy": "Stretching or cutting a narrowed valve open.",
     "hypertrophy": "Thickening of a muscle or organ.",
-    "immunoglobulin": "Antibodies given as a medicine."
+    "immunoglobulin": "Antibodies given as a medicine.",
+    "angioplasty": "Opening a narrowed blood vessel with a small balloon.",
+    "embolectomy": "Removing a clot that travelled and blocked a vessel.",
+    "fasciotomy": "Cutting the tight covering of a muscle to relieve pressure.",
+    "endarterectomy": "Cleaning fatty material out of an artery.",
+    "orthostatic": "To do with standing up.",
+    "thrombophlebitis": "A clot with inflammation in a vein.",
+    "phaeochromocytoma": "A tumour that releases bursts of adrenaline.",
+    "schistosomiasis": "Bilharzia, a worm infection caught from fresh water."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {

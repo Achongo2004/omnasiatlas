@@ -1,6 +1,14 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"angioplasty":"Opening a narrowed blood vessel with a small balloon.",
+"embolectomy":"Removing a clot that travelled and blocked a vessel.",
+"fasciotomy":"Cutting the tight covering of a muscle to relieve pressure.",
+"endarterectomy":"Cleaning fatty material out of an artery.",
+"orthostatic":"To do with standing up.",
+"thrombophlebitis":"A clot with inflammation in a vein.",
+"phaeochromocytoma":"A tumour that releases bursts of adrenaline.",
+"schistosomiasis":"Bilharzia, a worm infection caught from fresh water.",
 "pericardiocentesis":"Drawing fluid out from around the heart with a needle.",
 "orthopnoea":"Breathlessness when lying flat.",
 "cardioversion":"A planned electric shock, timed to the heartbeat, to restore a normal rhythm.",
