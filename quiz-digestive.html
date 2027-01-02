@@ -12,7 +12,7 @@ button.wrong{background:#f2b8a8}
 </style></head><body>
 <p><a href="index.html#test">← Test Yourself</a></p>
 <h1>Digestive quiz</h1>
-<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 98. Take your time.</p></div>
+<div class="coach"><img id="bunny" src="bunny.webp" alt=""><p class="card" id="say" aria-live="polite">20 questions a round, from a bank of 101. Take your time.</p></div>
 <p>Tap a dotted word to see what it means.</p>
 <div id="quiz"><noscript>Please turn on JavaScript to take the quiz.</noscript></div>
 <script src="words.js"></script>
@@ -117,6 +117,9 @@ const Q=[
 ["Which is a risk for hydatid disease?", ["Close contact with infected dogs and livestock", "Smoking", "Low fibre diet", "Tight clothing"], "Dogs pass the tapeworm eggs.", "liverabscess", "dogs"],
 ["Pancreatic enzyme capsules should be taken", ["With meals and snacks", "Only at bedtime", "An hour before food", "Only when in pain"], "They must mix with food to digest it.", "chronicpancreatitis", "with each meal"],
 ["Painless progressive jaundice with weight loss suggests", ["Cancer of the head of the pancreas", "Acute gastritis", "Appendicitis", "Anal fissure"], "The tumour slowly squeezes the bile duct.", "pancreaticcancer", "painless jaundice"],
+["Green vomiting in a newborn should be treated as", ["A surgical emergency", "Normal posseting", "A reason to change milk", "Constipation"], "Malrotation with volvulus can destroy the bowel in hours.", "malrotation", "surgical emergency"],
+["Which abdominal wall defect has no covering sac?", ["Gastroschisis", "Omphalocele", "Umbilical hernia", "Hiatus hernia"], "The bowel is bare beside the navel.", "abdominalwalldefects", "bare bowel"],
+["A baby who chokes and froths with the first feed may have", ["Oesophageal atresia", "Gallstones", "Appendicitis", "Anal fissure"], "Stop feeding and protect the airway.", "oesophagealatresia", "first feed"],
 ];
 const box=document.getElementById('quiz'),say=document.getElementById('say'),bunny=document.getElementById('bunny');
 let n,score,missed,order;
