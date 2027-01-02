@@ -1,6 +1,9 @@
 // Tap a dotted word to see its meaning. Used by the quiz pages.
 (()=>{
 const W={
+"hepcidin":"A liver hormone that controls how much iron is released into the blood.",
+"cryoprecipitate":"A blood product rich in fibrinogen, used to help blood clot.",
+"desmopressin":"A medicine that releases stored clotting factors and holds water.",
 "semaglutide":"A weekly injection or tablet that lowers sugar and weight.",
 "tirzepatide":"A weekly injection that lowers sugar and weight.",
 "ivabradine":"A medicine that slows the heart without lowering blood pressure.",

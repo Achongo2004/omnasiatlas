@@ -532,7 +532,8 @@
     "ivabradine": "A medicine that slows the heart without lowering blood pressure.",
     "sacubitril": "Part of a combined heart failure medicine that keeps helpful heart hormones active.",
     "valsartan": "A \"-sartan\" medicine that relaxes blood vessels.",
-    "gliflozin": "A medicine that passes sugar and salt out in urine and protects the heart."
+    "gliflozin": "A medicine that passes sugar and salt out in urine and protects the heart.",
+    "hepcidin": "A liver hormone that controls how much iron is released into the blood."
   };
   var terms = {};
   Object.keys(G).forEach(function (k) {
